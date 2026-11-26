@@ -1,0 +1,207 @@
+\section{Correlations of Kloosterman sums}\label{sec:kloosterman}
+
+\subsection{Kloosterman sums and the standard bounds}
+For an integer $q\ge2$ and an integer $A$, the normalized Kloosterman sum is
+\[
+  \Kl(A;q)=\frac{1}{\sqrt q}\sum_{\substack{z\bmod q\\ \gcd(z,q)=1}}e_q(A\ol z+z),
+\]
+and we set $\Kl(A;1)=1$. These sums are real numbers, since complex
+conjugation amounts to replacing $z$ by $-z$. They are \emph{twisted
+multiplicative}: if $\gcd(a,b)=1$, then
+\begin{equation}\label{eq:twisted}
+  \Kl(A;ab)=\Kl(\ol b^{\,2}A;\,a)\,\Kl(\ol a^{\,2}A;\,b),
+\end{equation}
+where $\ol b$ is the inverse of $b$ modulo $a$ and $\ol a$ the inverse of $a$
+modulo $b$. This follows from the Chinese remainder theorem. It lets us split
+a Kloosterman sum into factors for the prime powers dividing the modulus.
+
+We use the following standard facts.
+
+\begin{fact}[Weil and Estermann]\label{fact:weil}
+For all $q\ge1$ and all $A$, $\abs{\Kl(A;q)}\le\tau(q)\gcd(A,q)^{1/2}$; see
+\cite{Estermann} and \cite[eq.~(2.3)]{GM}. If $q$ is odd and cube-free, then
+also $\abs{\Kl(A;q)}\le2^{\omega(q)}$ for every $A$, including $A$ not coprime
+to $q$. (At a prime this is Weil's bound, with the case $p\mid A$ checked
+directly. At a prime square it follows from \cref{lem:stationary} below, which
+also shows that $\Kl(A;p^2)=0$ when $p\mid A$.)
+\end{fact}
+
+\begin{fact}[Fouvry, Kowalski and Michel]\label{fact:fkm}
+Let $p$ be a prime and let $H,b_1,b_2,A_1,A_2$ be integers with $p\nmid A_1A_2$.
+Then
+\begin{gather*}
+  \sum_{x\bmod p}e_p(Hx)\,\Kl(A_1(x+b_1);p)\,\Kl(A_1(x+b_2);p)
+  \ll p^{1/2}\gcd(H,b_1-b_2,p)^{1/2},\\
+  \sum_{x\bmod p}e_p(Hx)\prod_{i,j=1}^{2}\Kl(A_i(x+b_j);p)
+  \ll p^{1/2}\bigl\{\gcd(H,A_1-A_2,p)^{1/2}+\gcd(H,b_1-b_2,p)^{1/2}\bigr\},
+\end{gather*}
+with absolute implied constants.
+\end{fact}
+
+This is a case of the general correlation theorem
+\cite[Corollary~3.3]{FKM}, in the form recalled in \cite[Lemma~2.1]{GM}.
+That theorem says that a product of two or four Kloosterman sums, evaluated
+along maps $x\mapsto A(x+b)$, shows square-root cancellation when the
+frequency $H$ is nonzero modulo $p$, or when at least one of the maps occurs
+an odd number of times. Here is how the bounds follow. Each $\gcd$ is either
+$1$ or $p$. If $H\not\equiv0$, both right-hand sides are at least $p^{1/2}$
+and the theorem applies. If $H\equiv0$ and $A_1\not\equiv A_2$,
+$b_1\not\equiv b_2$, the four maps in the second sum are distinct, so each
+occurs once and the theorem applies again; the same holds for the two maps
+in the first sum when $b_1\not\equiv b_2$. In the remaining cases the
+right-hand side is at least $p$, and the trivial bound $\abs{\Kl}\le2$ gives
+$O(p)$.
+
+\subsection{Sums modulo the square of a prime}
+For moduli $p^2$ the Kloosterman sum can be evaluated exactly. This is the
+\emph{stationary phase} evaluation: only the values of $z$ at which the phase
+$A\ol z+z$ is stationary modulo $p$ survive.
+
+\begin{lemma}\label{lem:stationary}
+Let $p$ be an odd prime and $A$ an integer with $p\nmid A$. Then
+\[
+  \Kl(A;p^2)=\sum_{\substack{y\bmod p\\ y^2\equiv A\pmodd p}}e_{p^2}(A\ol y+y).
+\]
+Here each $y$ is represented by any integer in its class modulo $p$, and $\ol y$
+is its inverse modulo $p^2$; the phase does not depend on this choice. If
+$p\mid A$, then $\Kl(A;p^2)=0$.
+\end{lemma}
+
+\begin{proof}
+Every unit modulo $p^2$ is uniquely $z=y+pt$ with $y\in\{1,\dots,p-1\}$ and
+$t$ modulo $p$. Since $\ol z\equiv\ol y-pt\,\ol y^{\,2}\pmod{p^2}$,
+\[
+  A\ol z+z\equiv A\ol y+y+pt\,(1-A\ol y^{\,2})\pmod{p^2}.
+\]
+Summing over $t$ gives $p$ if $A\ol y^{\,2}\equiv1$, that is $y^2\equiv A\pmod
+p$, and $0$ otherwise. Dividing by $\sqrt{p^2}=p$ gives the formula. Replacing
+$y$ by $y+ps$ changes the phase by $ps(1-A\ol y^{\,2})\equiv0\pmod{p^2}$. If
+$p\mid A$, the sum over $t$ is $\sum_te_p(t)=0$ for every $y$.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+Let $p$ be an odd prime, and let $A_1,A_2$ be integers with $p\nmid A_1A_2$.
+For all integers $H,b_1,b_2$,
+\begin{equation}\label{eq:four}
+  \sum_{x\bmod p^2}e_{p^2}(Hx)\prod_{i,j=1}^{2}\Kl\bigl(A_i(x+b_j);p^2\bigr)
+  \ll p\,\bigl\{\gcd(H,A_1-A_2,p)+\gcd(H,b_1-b_2,p)\bigr\},
+\end{equation}
+with an absolute implied constant.
+\end{lemma}
+
+The trivial bound for the left side is $O(p^2)$, so \eqref{eq:four} is a
+saving of a factor $p$ unless $p\mid H$ and $p$ divides $A_1-A_2$ or
+$b_1-b_2$. We call this the \emph{exceptional case}. The point of the lemma is
+that it is governed by $A_1-A_2$, not by $A_1^2-A_2^2$ as in
+\cite[Lemma~2.2, eq.~(2.5)]{GM}.
+
+\begin{proof}
+Write $x=x_0+pt$ with $x_0$ and $t$ modulo $p$. By \cref{lem:stationary}, each
+of the four factors is $0$ unless $p\nmid x+b_j$, and is then a sum over $y$
+with $y^2\equiv A_i(x_0+b_j)\pmod p$; this condition does not involve $t$.
+The term for $y$ depends on $t$ only through the factor
+$e_{p^2}(ptA_i\ol y)=e_p(tA_i\ol y)$, and $e_{p^2}(Hx)=e_{p^2}(Hx_0)e_p(Ht)$.
+So, after expanding the four factors, the sum over $t$ is $p$ times the
+indicator of $H+\sum A_i\ol y\equiv0\pmod p$, where the sum is over the four
+factors.
+Put $z=\ol y\bmod p$. Then $y^2\equiv A_i(x_0+b_j)$ becomes
+$z^{-2}=A_i(x_0+b_j)$ in $\F_p$, and the left side of \eqref{eq:four} is at most
+$p$ times the number $\mathcal N$ of solutions $(x_0,z_1,z_2,z_3,z_4)$ in
+$\F_p$, with all $z_i\ne0$, of
+\begin{align*}
+  z_1^{-2}&=A_1(x_0+b_1), & z_2^{-2}&=A_2(x_0+b_1),\\
+  z_3^{-2}&=A_1(x_0+b_2), & z_4^{-2}&=A_2(x_0+b_2),
+\end{align*}
+\[
+  H+A_1z_1+A_2z_2+A_1z_3+A_2z_4=0 .
+\]
+It suffices to show that $\mathcal N=O(1)$ outside the exceptional case, and
+$\mathcal N=O(p)$ always.
+
+Dividing the first two equations gives $(z_2/z_1)^2=A_1/A_2$, and likewise
+for $z_4/z_3$. So $z_2=\rho_1z_1$ and $z_4=\rho_2z_3$, where $\rho_1,\rho_2$
+are square roots of $A_1/A_2$ in $\F_p$; there are at most four choices of
+$(\rho_1,\rho_2)$. Fix one and put $\Theta_i=A_1+A_2\rho_i$. Subtracting the
+first and third equations eliminates $x_0$; clearing denominators, and
+keeping the last equation, we are left with
+\begin{align}
+  z_3^2-z_1^2+A_1(b_2-b_1)\,z_1^2z_3^2&=0,\label{eq:curve}\\
+  H+\Theta_1z_1+\Theta_2z_3&=0.\label{eq:line}
+\end{align}
+Once $z_1$ is known, $x_0$ is determined by the first equation. We count
+solutions $(z_1,z_3)$ with $z_1z_3\ne0$.
+
+\emph{Both $\Theta_i=0$.} Then $\rho_1=\rho_2=-A_1/A_2$, and $\rho_i^2=A_1/A_2$
+forces $A_1=A_2$. Equation \eqref{eq:line} has no solutions if $H\ne0$, and
+there are $O(p)$ solutions if $H=0$. Either way $\mathcal N=O(1)$ unless $H=0$
+and $A_1=A_2$.
+
+\emph{Both $\Theta_i\ne0$.} Substitute $z_1=-(H+\Theta_2z_3)/\Theta_1$ into
+\eqref{eq:curve}. If $b_1\ne b_2$, the result is a polynomial in $z_3$ of
+degree $4$ with leading coefficient $A_1(b_2-b_1)\Theta_2^2/\Theta_1^2\ne0$, so
+it has at most four roots. If $b_1=b_2$ and $H\ne0$, the result has degree at
+most $2$ and constant term $-H^2/\Theta_1^2\ne0$, so it is not identically
+zero and has at most two roots. If $b_1=b_2$ and $H=0$ there are $O(p)$
+solutions.
+
+\emph{Exactly one $\Theta_i=0$,} say $\Theta_2=0$ (the other case is the same).
+Then $z_1=-H/\Theta_1$, which is not allowed if $H=0$. If $H\ne0$, \eqref{eq:curve}
+reads $(1+A_1(b_2-b_1)z_1^2)z_3^2=z_1^2$, whose right side is nonzero, so there
+are at most two values of $z_3$.
+
+In all cases $\mathcal N=O(1)$ unless $H=0$ and either $A_1=A_2$ or $b_1=b_2$ in
+$\F_p$, and $\mathcal N=O(p)$ always. This is \eqref{eq:four}.
+\end{proof}
+
+\begin{corollary}\label{cor:slope}
+Let $p$ be an odd prime, and let $g,u_1,u_2,\alpha_1,\alpha_2$ be integers with
+$p\nmid gu_1u_2$ and $\alpha_1\equiv\alpha_2\equiv1\pmod p$. If
+$A_i\equiv g\,\alpha_i\,\ol{u_i}^{\,2}\pmod{p^2}$ for $i=1,2$, then the bound
+\eqref{eq:four} reads
+\[
+  p\,\bigl\{\gcd(H,\,u_1^2-u_2^2,\,p)+\gcd(H,\,b_1-b_2,\,p)\bigr\}.
+\]
+\end{corollary}
+
+\begin{proof}
+Modulo $p$, $A_1-A_2\equiv g(\ol{u_1}^{\,2}-\ol{u_2}^{\,2})
+=g\,(u_2^2-u_1^2)\,\ol{u_1u_2}^{\,2}$, which vanishes exactly when
+$p\mid u_1^2-u_2^2$.
+\end{proof}
+
+This is where compatibility enters. In the bilinear estimate of
+\cref{sec:bilinear}, two moduli $q_1=Pu_1^2$ and $q_2=Pu_2^2$ share a factor
+$P$, and their residues are $\alpha_1$ and $\alpha_2$. By \eqref{eq:twisted},
+the local factors of $\Kl(\alpha_i n;q_i)$ at a prime $p\mid P$ have
+arguments of the form $g\,\alpha_i\,\ol{u_i}^{\,2}n$, with the same $g$. If
+$\alpha_1\equiv\alpha_2\pmod p$, the exceptional case is decided by the
+complementary factors $u_1,u_2$ alone, exactly as for a fixed residue.
+Without this congruence the difference $\alpha_1\ol{u_1}^{\,2}-\alpha_2\ol{u_2}^{\,2}$
+could vanish for many more pairs, and the averaging in \cref{sec:gcd} would
+fail. When $u_i=v_i^2$ are themselves squares, the exceptional condition
+becomes $p\mid v_1^4-v_2^4$; this is the polynomial averaged in \cref{sec:gcd}.
+
+Finally we record the two-factor version of \cref{lem:four}.
+
+\begin{lemma}\label{lem:two}
+Let $p$ be an odd prime and $A,H,b_1,b_2$ integers with $p\nmid A$. Then
+\begin{equation}\label{eq:two}
+  \sum_{x\bmod p^2}e_{p^2}(Hx)\,\Kl\bigl(A(x+b_1);p^2\bigr)\,\Kl\bigl(A(x+b_2);p^2\bigr)
+  \ll p\,\gcd(H,b_1-b_2,p).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As in the proof of \cref{lem:four}, the left side is at most $p$ times the
+number of $(z_1,z_2)\in\F_p^2$ with $z_1z_2\ne0$ and
+\[
+  z_2^2-z_1^2+A(b_2-b_1)z_1^2z_2^2=0,\qquad H+A(z_1+z_2)=0 .
+\]
+If $H=0$, then $z_2=-z_1$, and the first equation becomes $A(b_2-b_1)z_1^4=0$;
+there are no solutions if $b_1\ne b_2$, and $O(p)$ if $b_1=b_2$. If $H\ne0$,
+substitute $z_2=-H/A-z_1$: for $b_1\ne b_2$ we get a polynomial of degree $4$
+with nonzero leading coefficient, and for $b_1=b_2$ the nonzero linear
+polynomial $H^2/A^2+2Hz_1/A$ (here $p$ is odd).
+\end{proof}
+
+\Cref{lem:two} is also stated in \cite[Lemma~2.2]{GM}.

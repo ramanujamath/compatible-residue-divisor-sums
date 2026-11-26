@@ -1,0 +1,125 @@
+\section{Moduli with a suitable factorization}\label{sec:good}
+
+\Cref{prop:factorable} saves a power of $T$ only when the modulus has a
+factorization $rsu^2$ with $u$ of a suitable size. Here we show that almost
+every $n\le X$ has such a factorization for the modulus $n^2$, and deduce a
+power saving for the smoothed deviations of those $n$.
+
+\subsection{The good moduli}
+Fix a number $\eta$ with $0<\eta<10^{-3}$. For a positive integer $n$ let
+\[
+  h(n)=2^{v_2(n)}\prod_{\substack{p>2\\ v_p(n)\ge2}}p^{v_p(n)}
+\]
+be the product of the full power of $2$ in $n$ and the full powers of the odd
+primes that divide $n$ at least twice. Then $n/h(n)$ is odd and squarefree, and
+is coprime to $h(n)$. Let $\cG_\eta(X)$ be the set of $n\le X$ such that
+$h(n)\le X^{\eta^2}$ and there are primes $p_1,p_2$ with
+\[
+  X^{\eta^3}<p_1\le X^{\eta^2},\qquad X^{\eta}<p_2\le X^{1/100},\qquad v_{p_1}(n)=v_{p_2}(n)=1 .
+\]
+The two intervals are disjoint, because $\eta^2<\eta$. We write $\#$ for the
+number of elements of a finite set.
+
+\begin{lemma}\label{lem:good}
+There is an absolute constant $C_0$ such that for each fixed $\eta$,
+\[
+  \#\{n\le X:\ n\notin\cG_\eta(X)\}\le C_0\,\eta X+o_\eta(X)\qquad(X\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+We use the following sieve bound \cite[eq.~(5.3)]{GM}: for fixed
+$0<\theta_1<\theta_2\le1/100$,
+\[
+  \#\{n\le X:\ p\nmid n\text{ for all }X^{\theta_1}<p\le X^{\theta_2}\}
+  \ll X\prod_{X^{\theta_1}<p\le X^{\theta_2}}\Bigl(1-\frac1p\Bigr)+o_{\theta_1,\theta_2}(X)
+  \ll\frac{\theta_1}{\theta_2}X+o_{\theta_1,\theta_2}(X),
+\]
+with an absolute implied constant. The first inequality is an upper-bound
+sieve with level a fixed power of $X$; since all sieving primes are at most
+$X^{1/100}$, its constant can be taken absolute. The second inequality is
+Mertens' product formula. Moreover, the number of $n\le X$ divisible by $p^2$ for
+some $p>X^{\theta_1}$ is at most $X\sum_{p>X^{\theta_1}}p^{-2}\ll X^{1-\theta_1}$.
+
+If $n\notin\cG_\eta(X)$, then either $h(n)>X^{\eta^2}$, or no prime in one of
+the two intervals divides $n$ exactly once. Applying the two facts above to
+the intervals $(X^{\eta^3},X^{\eta^2}]$ and $(X^\eta,X^{1/100}]$, for which
+$\theta_1/\theta_2$ equals $\eta$ and $100\eta$, bounds the second possibility
+by $O(\eta X)+o_\eta(X)$.
+
+For the first possibility, note that $h(n)$ is either powerful or twice an odd
+powerful number. The number of powerful numbers up to $Y$ is $O(Y^{1/2})$: each
+is uniquely $a^2b^3$ with $b$ squarefree, and
+$\sum_b(Y/b^3)^{1/2}\ll Y^{1/2}$. So there are $O(Y^{1/2})$ possible values of
+$h(n)$ up to $Y$, and partial summation gives $\sum_{h>H}1/h\ll H^{-1/2}$ over
+these values. Since $h(n)\mid n$,
+\[
+  \#\{n\le X:\ h(n)>X^{\eta^2}\}\le X\sum_{h>X^{\eta^2}}\frac1h\ll X^{1-\eta^2/2}=o_\eta(X).\qedhere
+\]
+\end{proof}
+
+\subsection{A power saving for good moduli}
+
+\begin{proposition}\label{prop:good}
+Fix $\eta$ as above and $\psi$ as in \cref{sec:voronoi}. There is $\varpi_\eta>0$
+such that
+\[
+  \sum_{n\in\cG_\eta(X)}\max_{a\in\cA_n}\abs{\Delta_\psi(X^3;n^2,a)}\ll_{\psi,\eta}X^{2-\varpi_\eta}.
+\]
+The same bound holds for the sum over any subset of $\cG_\eta(X)$.
+\end{proposition}
+
+The trivial bound here is $O(X^{2+\eps})$: there are at most $X$ terms, each
+$O(X^{1+\eps})$.
+
+\begin{proof}
+For each good $n$ choose $a_n\in\cA_n$ at which the (finite) maximum is
+attained. Since $n$ is good, it can be written as $n=hkp_1p_2$ with $h=h(n)$,
+$k$ odd and squarefree, and $p_1,p_2$ primes as in the definition; the four
+factors are pairwise coprime. A given $n$ may have several such
+decompositions; we sum over all of them, which only increases the
+(nonnegative) total.
+
+Fix $h,k,p_2$ and a dyadic range $U<p_1^2\le2U$. We apply
+\cref{prop:factorable} with
+\[
+  T=X^3,\qquad r=h^2p_2^2,\qquad s=k^2,\qquad u=p_1,\qquad\alpha_u=a_{hkp_2u},
+\]
+and with $\cU$ the set of primes $u$ in the range for which $hkp_2u$ is a good
+integer with a decomposition of this shape. The hypotheses hold: $r,s$ are
+coprime, $s$ is odd and cube-free, $u$ is odd, squarefree and coprime to $rs$,
+$rsu^2=n^2$, and $\alpha_u\in\cA_n$ means $\alpha_u\equiv1$ modulo
+$\rad(n)$, which is divisible by $\rad(su)=\rad(ku)$. Finally, $rsU<n^2\le X^2$,
+so $2rsU\le X^3$ for $X\ge2$. The estimate of \cref{prop:factorable} does not
+depend on the choices of $a_n$.
+
+We now bound the three terms on the right of \eqref{eq:factorable}, before the
+factor $T^\eps$. Using $U\asymp p_1^2$ and $k\le X/(hp_1p_2)$:
+\begin{align*}
+  T^{1/4}s^{1/8}U^{1/4}&\ll X^{3/4}k^{1/4}p_1^{1/2}\le Xh^{-1/4}(p_1/p_2)^{1/4}
+  \le X^{1-(\eta-\eta^2)/4},\\
+  T^{1/4}r^{1/4}&=X^{3/4}(hp_2)^{1/2}\le X^{3/4+(\eta^2+1/100)/2},\\
+  (rs)^{1/2}U^{1/4}&\ll hkp_2\,p_1^{1/2}=n\,p_1^{-1/2}\le X^{1-\eta^3/2}.
+\end{align*}
+Put
+\[
+  g_\eta=\min\Bigl\{\frac{\eta-\eta^2}4,\ \frac14-\frac{\eta^2+1/100}2,\ \frac{\eta^3}2\Bigr\}>0,
+\]
+and choose the $\eps$ of \cref{prop:factorable} with $3\eps<g_\eta/4$. Then
+$T^\eps=X^{3\eps}$, and each block $(h,k,p_2,U)$ contributes
+$\ll\sqrt U\,X^{1-3g_\eta/4}$.
+
+For fixed $h,k,p_2$ the values of $\sqrt U$ form a geometric progression with
+largest term $\ll p_1\le X/(hkp_2)$, so their sum is $\ll X/(hkp_2)$. Hence
+the total is
+\[
+  \ll X^{2-3g_\eta/4}\Bigl(\sum_h\frac1h\Bigr)\Bigl(\sum_{X^\eta<p_2\le X^{1/100}}\frac1{p_2}\Bigr)
+  \Bigl(\sum_{k\le X}\frac1k\Bigr)\ll_\eta X^{2-3g_\eta/4}\log(2X).
+\]
+The sum over $h$ runs over the possible values of $h(n)$ and converges by the
+counting in the proof of \cref{lem:good}; the sum over $p_2$ is bounded in
+terms of $\eta$ by Mertens' theorem. Absorbing the logarithm, we may take
+$\varpi_\eta=g_\eta/2$ for large $X$. For a subset of $\cG_\eta(X)$ the same
+argument applies, since the summands are nonnegative and
+\cref{prop:factorable} allows any set $\cU$.
+\end{proof}

@@ -1,0 +1,13 @@
+[PASS] Lemma 5.1: |Sigma|^2 << cL {Q^{1/2}(1 + LF/Q) + L/K}, then L/K << r
+[PASS] Proposition 5.2: Q^{1/4} << s^{1/4}U^{1/2}u0^{-1/2}; pair sums; u0-series exponent -3/2; square roots
+[PASS] Corollary 5.3: multiplying (5.2) by Lambda_r << L^{1/2}
+[PASS] Proposition 7.1: common prefactor (T/(rsUD))(q0/w0)^{1/2}
+[PASS] Proposition 7.1: the three terms equal the printed monomials
+[PASS] Proposition 7.1: each term / target is a product of factors <= 1
+[PASS] Proposition 8.2: the three terms become X h^{-1/4}(p1/p2)^{1/4}, X^{3/4}(h p2)^{1/2}, X p1^{-1/2}
+[PASS] Proposition 8.2: saving g_eta > 0 and max exponent = 1 - g_eta for 0 < eta < 1/1000
+[PASS] Corollary A.1: sigma_lambda = min{1/2,(lambda-1)/3} is below every gap
+[PASS] Section 9: 1_{k<=t} - psi_j(k/X^3) is supported in (0, 2rho X^3] u [t - 2rho X^3, t + 2rho X^3]
+[PASS] Corollary 1.2: X n^2 + n + 1 <= 2 X n^2 for X >= 2, n >= 1
+
+11/11 checks passed

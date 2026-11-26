@@ -1,0 +1,7 @@
+check_mean_term.py       OK   11/11 checks passed  [2.0 s]
+check_kloosterman.py     OK   27/27 checks passed  [12.0 s]
+check_counting.py        OK   8/8 checks passed  [11.4 s]
+check_voronoi.py         OK   2/2 checks passed  [8.0 s]
+check_exponents.py       OK   11/11 checks passed  [0.2 s]
+check_theorem1.py        OK   2/2 checks passed  [21.8 s]
+ALL CHECKS PASSED

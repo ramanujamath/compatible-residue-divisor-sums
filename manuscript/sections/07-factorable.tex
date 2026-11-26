@@ -1,0 +1,128 @@
+\section{A discrepancy estimate for factorable moduli}\label{sec:factorable}
+
+We now combine the Voronoi identity with the bilinear estimate. The moduli are
+$rsu^2$, where $r$ and $s$ are fixed and $u$ varies over a set of odd
+squarefree numbers; the residue may change with $u$, subject to compatibility.
+
+\begin{proposition}\label{prop:factorable}
+Let $r,s$ be coprime positive integers with $s$ odd and cube-free, and let
+$T,U\ge2$ with $2rsU\le T$. Let $\cU$ be any set of odd squarefree integers
+$u$ with $U<u^2\le2U$ and $\gcd(u,rs)=1$, and for each $u\in\cU$ let
+$\alpha_u$ be an integer with
+\[
+  \gcd(\alpha_u,rsu)=1,\qquad\alpha_u\equiv1\pmodd{\rad(su)}.
+\]
+Then for every $\eps>0$,
+\begin{equation}\label{eq:factorable}
+  \frac1{\sqrt U}\sum_{u\in\cU}\abs{\Delta_\psi(T;rsu^2,\alpha_u)}
+  \ll_{\psi,\eps}T^\eps\bigl\{T^{1/4}s^{1/8}U^{1/4}+T^{1/4}r^{1/4}+(rs)^{1/2}U^{1/4}\bigr\}.
+\end{equation}
+The implied constant does not depend on the set $\cU$ or on the residues.
+\end{proposition}
+
+The normalization is natural: $\cU$ has $O(\sqrt U)$ elements, and each
+$\abs{\Delta_\psi}$ is trivially $O(T^{1+\eps}/(rsU))$.
+
+\begin{proof}
+Write $q_u=rsu^2$. We apply \cref{lem:voronoi} to each $\Delta_\psi(T;q_u,\alpha_u)$.
+By \cref{lem:correction}, the average correction contributes
+$O(T^\eps/(rsU))$ for each $u$, hence $O(T^\eps)$ to the left side of
+\eqref{eq:factorable}. Write $\abs{\Delta_\psi(T;q_u,\alpha_u)}=\sigma_u\Delta_\psi(T;q_u,\alpha_u)$
+with $\abs{\sigma_u}=1$. We split $t$ and $\ell$ into dyadic ranges
+$D<t\le2D$ and $L<\ell\le2L$ ($D\ge1$, $L\ge1/2$), and on each pair of ranges
+we use \eqref{eq:separation}. Divisor functions and logarithms will be
+absorbed into $T^\eps$; there are $O(\log^2T)$ dyadic pairs with $D\le q_u\le T$.
+
+\emph{Factorization of the modulus.} Each divisor $t$ of $rsu^2$ can be
+written uniquely as
+\[
+  t=r_0s_0w_0w^2,\qquad r_0\mid r,\quad s_0\mid s,\quad u=vw_0w,
+\]
+where $v,w_0,w$ are pairwise coprime and squarefree: $w$ collects the primes
+of $u$ that divide $t$ to the second power, $w_0$ those that divide $t$ once,
+and $v$ those that do not divide $t$. Put $q_0=r_0s_0$ and
+\[
+  U'=\frac{D}{q_0w_0},\qquad\text{so that } t\in(D,2D]\iff w^2\in(U',2U'],
+  \qquad v^2\asymp\frac{Uq_0}{Dw_0}.
+\]
+A range is nonempty only if $w_0\le Uq_0/D$ (up to a constant), and in
+particular $D/q_0\ll U$.
+
+\emph{Applying the bilinear estimate.} Fix $r_0,s_0,w_0,v$, the sign $\pm$, the
+dyadic ranges, and $(\xi_1,\xi_2)$ in \eqref{eq:separation}. The remaining sum
+is over $w$ and $\ell$, of the form
+\[
+  \sum_w\beta_w\sum_{L<\ell\le2L}\lambda_\ell\,\Kl\bigl(\pm\alpha_{vw_0w}\ell;\ r_0\cdot s_0w_0\cdot w^2\bigr),
+  \qquad\lambda_\ell=\tau(\ell)\Bigl(\frac\ell L\Bigr)^{i\xi_1},
+\]
+where $\beta_w=\sigma_{vw_0w}(t/D)^{i\xi_2}(D/t)^{1/2}$ has
+$\abs{\beta_w}\le1$, and $\beta_w=0$ unless $vw_0w\in\cU$. Here $r_0$ and $s_0w_0$ are coprime, $s_0w_0$ is odd and
+cube-free, the variable $w$ is odd, squarefree and coprime to $r_0s_0w_0$,
+and the residue satisfies
+\[
+  \alpha_{vw_0w}\equiv1\pmodd{\rad(s_0w_0w)},
+\]
+because $\rad(s_0w_0w)$ divides $\rad(su)$. So \cref{cor:bilinear}, with
+$(r,s,U)$ replaced by $(r_0,s_0w_0,U')$, applies to this sum; for the minus
+sign we use \cref{rem:sign}(1), and for $L<2$ or $U'<2$ (for instance $w=1$)
+we use \cref{rem:sign}(2).
+
+\emph{Collecting the factors.} We collect four factors: the prefactor
+$T/q_u\asymp T/(rsU)$ in \eqref{eq:voronoi}; the factor
+$t^{-1/2}=D^{-1/2}(D/t)^{1/2}$; the number $O((Uq_0/(Dw_0))^{1/2})$ of choices
+of $v$; and the division by $\sqrt U$. The
+common factor is therefore
+\[
+  \frac1{\sqrt U}\cdot\frac T{rsU}\cdot\frac1{\sqrt D}\cdot\Bigl(\frac{Uq_0}{Dw_0}\Bigr)^{1/2}
+  =\frac{T}{rsUD}\Bigl(\frac{q_0}{w_0}\Bigr)^{1/2}.
+\]
+The three terms of \cref{cor:bilinear} are
+\[
+  L^{3/4}(s_0w_0)^{1/8}U'^{3/4},\qquad L^{3/4}r_0^{1/4}U'^{1/2},\qquad LU'^{1/4}.
+\]
+Each is multiplied by $\int\abs{\widehat f}$ from \eqref{eq:fhat}. For
+$\beta\in\{3/4,1\}$ and every fixed $\kappa$, $J>2$ and $\eps>0$,
+\begin{equation}\label{eq:Lsum}
+  \sum_{L\ge1/2\ \text{dyadic}}L^\beta\bigl(\log(2+L)\bigr)^\kappa\Bigl(1+\frac{LT}{D^2}\Bigr)^{-J}
+  \ll T^\eps\Bigl(\frac{D^2}T\Bigr)^\beta .
+\end{equation}
+Indeed, put $Y=D^2/T$, so $Y\ll T$. If $Y\ge1$, the terms $L\le Y$ give
+$O(Y^\beta(\log 2T)^\kappa)$ and the terms $L>Y$ are bounded using
+$(1+L/Y)^{-J}\le(Y/L)^J$. If $Y<1$, every term has $(1+L/Y)^{-J}\le(Y/L)^J$, and
+the sum is $O(Y^J)\le O(Y^\beta)$. So we may replace $L$ by $D^2/T$ in the
+three terms.
+
+\emph{The three terms.} In the following computations $D\ll rsU$ (since
+$t\le q_u$), $D/q_0\ll U$, $q_0\le rs$, $r_0\le r$ and $s_0\le s$.
+\begin{itemize}[leftmargin=2em]
+\item First term:
+  \[
+    \frac{T}{rsUD}\Bigl(\frac{q_0}{w_0}\Bigr)^{1/2}\Bigl(\frac{D^2}{T}\Bigr)^{3/4}(s_0w_0)^{1/8}
+    \Bigl(\frac{D}{q_0w_0}\Bigr)^{3/4}
+    =\frac{T^{1/4}}{rsU}\,D^{5/4}q_0^{-1/4}s_0^{1/8}w_0^{-9/8}.
+  \]
+  Writing $D^{5/4}q_0^{-1/4}=D\,(D/q_0)^{1/4}\ll rsU\cdot U^{1/4}$, and summing
+  the convergent series over $w_0$, we get $\ll T^{1/4}s^{1/8}U^{1/4}$.
+\item Second term:
+  \[
+    \frac{T}{rsUD}\Bigl(\frac{q_0}{w_0}\Bigr)^{1/2}\Bigl(\frac{D^2}{T}\Bigr)^{3/4}r_0^{1/4}
+    \Bigl(\frac{D}{q_0w_0}\Bigr)^{1/2}
+    =\frac{T^{1/4}}{rsU}\,D\,r_0^{1/4}w_0^{-1},
+  \]
+  and summing over $w_0\le T$ gives $\ll T^{1/4}r^{1/4}\log(2T)$.
+\item Third term:
+  \[
+    \frac{T}{rsUD}\Bigl(\frac{q_0}{w_0}\Bigr)^{1/2}\frac{D^2}{T}
+    \Bigl(\frac{D}{q_0w_0}\Bigr)^{1/4}
+    =\frac{D^{5/4}q_0^{1/4}w_0^{-3/4}}{rsU}.
+  \]
+  Summing over $w_0\ll Uq_0/D$ gives $\sum w_0^{-3/4}\ll(Uq_0/D)^{1/4}$, so
+  the total is
+  \[
+    \ll\frac{D\,q_0^{1/2}U^{1/4}}{rsU}\ll(rs)^{1/2}U^{1/4}.
+  \]
+\end{itemize}
+The remaining factors, namely $\tau(r_0s_0w_0)^\kappa$, $U'^\eps$, the
+logarithms, the number of choices of $r_0,s_0$ and the dyadic sum over $D$,
+are all $\ll T^\eps$. This proves \eqref{eq:factorable}.
+\end{proof}

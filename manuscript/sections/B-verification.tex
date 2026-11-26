@@ -1,0 +1,29 @@
+\section{Numerical checks}\label{app:verification}
+
+The proofs above do not depend on computation. As a safeguard, the following
+statements were checked numerically with the programs in the repository named
+in the declarations. All checks pass.
+\begin{itemize}[leftmargin=2em]
+\item \Cref{prop:reduction} exactly, in rational arithmetic, for
+  $1\le M,N\le40$; the expansion \eqref{eq:coprime-sum}, the averages
+  \eqref{eq:avg1}--\eqref{eq:avg3}, the constants $C$ and $B$, and
+  \cref{prop:mainterm} for several $(M,N)$ up to $M=N=300$.
+\item \Cref{fact:weil} and twisted multiplicativity \eqref{eq:twisted} for
+  $q<200$; \cref{lem:stationary} for $p\le17$; \cref{lem:four} and
+  \cref{lem:two} over all parameters for $p\le11$ (with one parameter sampled
+  at $p=11$), and \cref{lem:two} also for $p=13$; the bounds of \cref{fact:fkm}
+  for primes up to $61$; \cref{cor:slope}; and the average of $\Kl(\pm a\ell;t)$
+  over units.
+\item \Cref{lem:Gavg} for many cube-free $q$ and $V\le120$; the counting facts
+  in the proof of \cref{lem:good}.
+\item The Voronoi identity \eqref{eq:voronoi}, for ten pairs $(q,a)$ with
+  $T=3000$; the two sides agree to relative precision $10^{-12}$, and
+  exchanging the signs of the two Kloosterman arguments breaks the identity.
+\item The exponent arithmetic in the proofs of \cref{lem:pair},
+  \cref{prop:bilinear}, \cref{prop:factorable}, \cref{prop:good} and
+  \cref{cor:rect}, in exact rational arithmetic.
+\item The quantity in \cref{thm:main}, computed exactly for $X\le120$. After
+  division by $X^2\log X$ it decreases steadily, from $0.36$ at $X=10$ to $0.15$
+  at $X=120$. A computation of this kind cannot confirm an $o(\cdot)$
+  statement, but the trend is the expected one.
+\end{itemize}

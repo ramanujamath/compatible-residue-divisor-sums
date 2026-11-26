@@ -1,0 +1,152 @@
+\section{Voronoi summation}\label{sec:voronoi}
+
+In this section and the next we work with a smoothed deviation. Fix a smooth
+function $\psi$ with compact support in $(0,\infty)$. For $T>0$, $q\ge1$ and
+$a$ coprime to $q$ put
+\[
+  \Delta_\psi(T;q,a)=\sum_{k\equiv a\pmodd q}\tau(k)\,\psi(k/T)
+  -\frac1{\varphi(q)}\sum_{\gcd(k,q)=1}\tau(k)\,\psi(k/T).
+\]
+All implied constants in this section and the next may depend on $\psi$; no
+uniformity in $\psi$ is needed, since in \cref{sec:proofs} only finitely many
+fixed functions $\psi$ occur.
+
+\subsection{The Voronoi identity}
+Let $Y_0$ be the Bessel function of the second kind of order zero, and $K_0$
+the modified Bessel function of the second kind of order zero. For $z>0$
+define the transforms
+\[
+  \Psi_+(z)=-2\pi\int_0^\infty\psi(x)\,Y_0\bigl(4\pi\sqrt{xz}\bigr)\,dx,\qquad
+  \Psi_-(z)=4\int_0^\infty\psi(x)\,K_0\bigl(4\pi\sqrt{xz}\bigr)\,dx .
+\]
+Using the expansions of $Y_0$ and $K_0$ near $0$ (a logarithmic singularity)
+and integrating by parts against their oscillatory or exponentially decaying
+behaviour at infinity, one finds, for every $j\ge0$ and $J\ge0$,
+\begin{equation}\label{eq:Psi-decay}
+  \bigl\lvert(z\partial_z)^j\Psi_\pm(z)\bigr\rvert\ll_{j,J}(1+\abs{\log z})(1+z)^{-J}\qquad(z>0).
+\end{equation}
+Integration by parts is possible because the support of $\psi$ is bounded away
+from $0$.
+
+For positive integers $t$ and $\ell$, let
+$c_t(\ell)=\sum_{h\bmod t,\ \gcd(h,t)=1}e_t(h\ell)$ be the Ramanujan sum, and put
+\[
+  \Klav(\ell;t)=\frac{\mu(t)\,c_t(\ell)}{\sqrt t\,\varphi(t)} .
+\]
+This is the average of $\Kl(a\ell;t)$ over the units $a$ modulo $t$; see the
+proof below.
+
+\begin{lemma}\label{lem:voronoi}
+For $T>0$, $q\ge1$ and $a$ coprime to $q$,
+\begin{multline}\label{eq:voronoi}
+  \Delta_\psi(T;q,a)=\frac Tq\sum_{\substack{t\mid q\\ t>1}}\frac1{\sqrt t}\sum_{\ell\ge1}\tau(\ell)
+  \Bigl[\bigl\{\Kl(a\ell;t)-\Klav(\ell;t)\bigr\}\Psi_+\Bigl(\frac{\ell T}{t^2}\Bigr)\\
+  +\bigl\{\Kl(-a\ell;t)-\Klav(\ell;t)\bigr\}\Psi_-\Bigl(\frac{\ell T}{t^2}\Bigr)\Bigr].
+\end{multline}
+\end{lemma}
+
+\begin{proof}
+Detect $k\equiv a\pmod q$ by $q^{-1}\sum_{h\bmod q}e_q(h(k-a))$, and group the
+fractions $h/q$ by their reduced denominator $t\mid q$. This gives
+\[
+  \sum_{k\equiv a\ (q)}\tau(k)\psi(k/T)
+  =\frac1q\sum_{t\mid q}\ \sideset{}{^*}\sum_{h\bmod t}e_t(-ha)
+  \sum_k\tau(k)e_t(hk)\psi(k/T),
+\]
+where the star restricts $h$ to units modulo $t$. The Voronoi summation
+formula for $\tau$ twisted by $e_t(hk)$ \cite[Section~4.5]{IK} expresses the
+inner sum as
+\[
+  \frac Tt\int_0^\infty\psi(x)\Bigl(\log\frac{Tx}{t^2}+2\gamma\Bigr)dx
+  +\frac Tt\sum_{\ell\ge1}\tau(\ell)\Bigl\{e_t(-\ol h\ell)\Psi_+\Bigl(\frac{\ell T}{t^2}\Bigr)
+  +e_t(\ol h\ell)\Psi_-\Bigl(\frac{\ell T}{t^2}\Bigr)\Bigr\},
+\]
+where $\ol h$ is the inverse of $h$ modulo $t$. Now sum over $h$:
+\begin{itemize}[leftmargin=2em]
+\item the integral term carries $\sum^*_he_t(-ha)=c_t(-a)=\mu(t)$, which does
+  not depend on the unit $a$;
+\item the $\Psi_+$ term carries $\sum^*_he_t(-ha-\ol h\ell)$, which after
+  $h\mapsto-h$ is $\sqrt t\,\Kl(a\ell;t)$;
+\item the $\Psi_-$ term carries $\sum^*_he_t(-ha+\ol h\ell)=\sqrt t\,\Kl(-a\ell;t)$.
+\end{itemize}
+The second sum in $\Delta_\psi$ is the average of the first over the units
+$a$ modulo $q$, and these reduce uniformly onto the units modulo each $t\mid q$.
+The integral term therefore cancels. For the other terms, the average of
+$\Kl(\pm a\ell;t)$ over units $a$ modulo $t$ is
+\[
+  \frac{1}{\varphi(t)\sqrt t}\ \sideset{}{^*}\sum_{z\bmod t}e_t(z)\ \sideset{}{^*}\sum_{a\bmod t}e_t(\pm a\ell\ol z)
+  =\frac{c_t(\ell)}{\varphi(t)\sqrt t}\ \sideset{}{^*}\sum_{z\bmod t}e_t(z)=\Klav(\ell;t),
+\]
+since $c_t(\pm\ell\ol z)=c_t(\ell)$ and $\sum^*_ze_t(z)=\mu(t)$. Finally, for
+$t=1$ both $\Kl(\cdot;1)$ and $\Klav(\ell;1)$ equal $1$, so that term vanishes.
+\end{proof}
+
+\Cref{app:verification} reports a direct numerical check of
+\eqref{eq:voronoi}, including the signs of the two Bessel terms.
+
+\subsection{The average correction}
+The terms with $\Klav$ in \eqref{eq:voronoi} are negligible.
+
+\begin{lemma}\label{lem:correction}
+For $2\le q\le T$ and every $\eps>0$, the contribution of the terms
+$\Klav(\ell;t)$ to \eqref{eq:voronoi} is $\ll_\eps T^\eps/q$.
+\end{lemma}
+
+\begin{proof}
+Since $\abs{c_t(\ell)}\le\gcd(\ell,t)$, we have
+$\abs{\Klav(\ell;t)}\le\gcd(\ell,t)/(\sqrt t\,\varphi(t))$. So the contribution of
+a divisor $t>1$ of $q$ is at most
+\[
+  \frac Tq\cdot\frac1{t\,\varphi(t)}\sum_{\ell\ge1}\tau(\ell)\gcd(\ell,t)
+  \bigl(\abs{\Psi_+}+\abs{\Psi_-}\bigr)\Bigl(\frac{\ell T}{t^2}\Bigr).
+\]
+We show that the sum over $\ell$ is $\ll_\eps T^\eps\,t^2/T$. Put $Y=t^2/T$;
+then $1/T\le Y\le T$ because $t\le q\le T$. For $Z\ge1$,
+\[
+  \sum_{\ell\le Z}\tau(\ell)\gcd(\ell,t)\le\sum_{d\mid t}\varphi(d)\tau(d)\sum_{m\le Z/d}\tau(m)
+  \ll Z\tau(t)^3\log(2Z).
+\]
+Apply \eqref{eq:Psi-decay} with $j=0$ and $J=3$, and note that
+$\abs{\log(\ell/Y)}\le\log(2T)+\log\ell$. If $Y\ge1$, the terms $\ell\le Y$
+contribute $\ll T^\eps Y$, and the terms in a dyadic range $\ell\asymp2^iY$,
+$i\ge0$, contribute $\ll T^\eps Y\,i\,2^{-2i}$; the total is $\ll T^\eps Y$. If
+$Y<1$, every $\ell\ge1$ has $\ell/Y>1$, and the same dyadic count gives
+$\ll T^\eps Y^3\le T^\eps Y$. Hence the contribution of $t$ is
+$\ll T^\eps\,t/(q\varphi(t))$, and summing over $t\mid q$ gives
+$\ll T^\eps q^{-1}\tau(q)\max_{t\mid q}t/\varphi(t)\ll_\eps T^{2\eps}/q$.
+\end{proof}
+
+\subsection{Separating the dual variable from the modulus}
+In \eqref{eq:voronoi}, the weight $\Psi_\pm(\ell T/t^2)$ depends on both the
+dual variable $\ell$ and the modulus $t$. To apply the bilinear estimate we
+need coefficients in $\ell$ that do not depend on $t$. We use Mellin-type
+separation on dyadic boxes.
+
+Fix $D\ge1$ and $L\ge1/2$, and consider $D<t\le2D$, $L<\ell\le2L$. Fix a
+smooth compactly supported $\chi:\R\to[0,1]$ equal to $1$ on $[0,\log2]$, and
+put
+\[
+  f(x,y)=\chi(x)\chi(y)\,\Psi_\pm\Bigl(\frac{LT}{D^2}\,e^{x-2y}\Bigr),\qquad
+  \widehat f(\xi_1,\xi_2)=\frac1{(2\pi)^2}\int_{\R^2}f(x,y)\,e^{-i(\xi_1x+\xi_2y)}\,dx\,dy .
+\]
+For $\ell=Le^x$ and $t=De^y$ with $x,y\in(0,\log2]$ we have $f(x,y)=\Psi_\pm(\ell T/t^2)$,
+so Fourier inversion gives
+\begin{equation}\label{eq:separation}
+  \Psi_\pm\Bigl(\frac{\ell T}{t^2}\Bigr)=\int_{\R^2}\widehat f(\xi_1,\xi_2)
+  \Bigl(\frac\ell L\Bigr)^{i\xi_1}\Bigl(\frac tD\Bigr)^{i\xi_2}d\xi_1\,d\xi_2 .
+\end{equation}
+Integrating by parts twice in each of $x$ and $y$ and using \eqref{eq:Psi-decay}
+gives, for every $J\ge0$,
+\begin{equation}\label{eq:fhat}
+  \int_{\R^2}\abs{\widehat f(\xi_1,\xi_2)}\,d\xi_1\,d\xi_2
+  \ll_J\log(2T)\Bigl(1+\frac{LT}{D^2}\Bigr)^{-J}\qquad(T\ge2,\ D\le T,\ L\ge1/2).
+\end{equation}
+When $LT/D^2\le1$ the factor $1+\abs{\log z}$ in \eqref{eq:Psi-decay} is
+$O(\log 2T)$, because $LT/D^2\ge1/(2T)$; when $LT/D^2>1$ the logarithm is
+absorbed by increasing $J$.
+
+So on each dyadic box the dual sum is an average, over $(\xi_1,\xi_2)$ with
+weight $\abs{\widehat f}$, of sums with coefficients
+$\lambda_\ell=\tau(\ell)(\ell/L)^{i\xi_1}$ in $\ell$, which do not depend on the
+modulus, and a unimodular weight $(t/D)^{i\xi_2}$ in the modulus. These are
+exactly the sums of \cref{cor:bilinear}.

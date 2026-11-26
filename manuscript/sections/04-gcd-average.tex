@@ -1,0 +1,50 @@
+\section{Averaging the exceptional factors}\label{sec:gcd}
+
+The exceptional cases of \cref{cor:slope} are recorded by a $\gcd$ with
+$v^4-w^4$. In the bilinear estimate these factors must be averaged over pairs
+$(v,w)$. For a positive cube-free integer $q$ and positive integers $v,w$ put
+\[
+  G_q(v,w)=\prod_{p^k\parallel q}\gcd(v^4-w^4,\,p)^{k/4},
+\]
+with the empty product equal to $1$. Since $q$ is cube-free, each exponent
+$k$ is $1$ or $2$. Thus $G_q(v,w)$ is the product of $p^{k/4}$ over the primes
+$p^k\parallel q$ for which $p\mid v^4-w^4$.
+
+\begin{lemma}\label{lem:Gavg}
+For every cube-free $q\ge1$ and every $V\ge1$,
+\[
+  \sum_{\substack{V<v,w\le2V\\ v\ne w}}G_q(v,w)\ll\tau(q)^2\,V^2\log(2V).
+\]
+The same bound holds for the sum restricted to $\gcd(v,w)=1$, since the
+terms are positive.
+\end{lemma}
+
+\begin{proof}
+Put $F=v^4-w^4=(v^2+w^2)(v^2-w^2)$. Prime by prime, $p^{k/4}\le\gcd(F,p^k)^{1/2}$
+when $p\mid F$, because $k\le2$. Hence $G_q(v,w)\le\gcd(F,q)^{1/2}$, and since
+$\gcd(F,q)\le\gcd(v^2+w^2,q)\gcd(v^2-w^2,q)$ and $\sqrt{xy}\le(x+y)/2$,
+\[
+  G_q(v,w)\le\tfrac12\bigl\{\gcd(v^2+w^2,q)+\gcd(v^2-w^2,q)\bigr\}.
+\]
+
+For the second term we use $\gcd(v^2-w^2,q)\le\gcd(v-w,q)\gcd(v+w,q)$. The map
+$(v,w)\mapsto(v-w,v+w)$ is injective, and both entries are nonzero with
+absolute value at most $4V$ because $v\ne w$. Hence
+\[
+  \sum_{\substack{V<v,w\le2V\\ v\ne w}}\gcd(v^2-w^2,q)
+  \le\Bigl(2\sum_{1\le a\le4V}\gcd(a,q)\Bigr)^2\ll V^2\tau(q)^2,
+\]
+where we used $\sum_{a\le Y}\gcd(a,q)=\sum_{d\mid q}\varphi(d)\lfloor Y/d\rfloor\le Y\tau(q)$.
+
+For the first term let $r_2(t)$ be the number of ways to write $t$ as a sum of
+two squares of integers. The classical formula for $r_2$ gives
+$r_2(t)\le4\tau(t)$. Writing $\gcd(t,q)=\sum_{d\mid\gcd(t,q)}\varphi(d)$, and
+noting $v^2+w^2\le8V^2$,
+\[
+  \sum_{V<v,w\le2V}\gcd(v^2+w^2,q)
+  \le\sum_{\substack{d\mid q\\ d\le8V^2}}\varphi(d)\sum_{k\le8V^2/d}r_2(dk)
+  \ll V^2\log(2V)\sum_{d\mid q}\tau(d)\le\tau(q)^2\,V^2\log(2V).
+\]
+In the middle step we used $r_2(dk)\le4\tau(d)\tau(k)$, the bound
+$\sum_{k\le Y}\tau(k)\ll Y\log 2Y$, and $\varphi(d)\le d$.
+\end{proof}

@@ -1,0 +1,14 @@
+[PASS] Lemma 4.1 pointwise: G_q <= (F,q)^{1/2} <= ((v^2+w^2,q)+(v^2-w^2,q))/2
+[PASS] Lemma 4.1: sum G_q(v,w) <= c tau(q)^2 V^2 log 2V  -- max ratio 0.372 (with (v,w)=1: 0.248)
+[PASS] r_2(t) <= 4 tau(t) for 1 <= t <= 20000
+[PASS] sum_{a <= Y} (a,q) <= Y tau(q)
+[PASS] n/h(n) is odd, squarefree and coprime to h(n) (n < 50000)
+[PASS] number of values h(n) <= Y is O(Y^{1/2})  -- count/sqrt(Y) = 1.90, 2.18, 2.36, 2.48, 2.57
+[PASS] sum_{h > H} 1/h << H^{-1/2} over the possible values  -- tail*sqrt(H) = 1.91, 2.28, 2.35, 2.28
+      a=0.1, b=0.3: proportion 0.3948,  a/b = 0.3333
+      a=0.15, b=0.45: proportion 0.4017,  a/b = 0.3333
+      a=0.2, b=0.6: proportion 0.3926,  a/b = 0.3333
+      a=0.1, b=0.5: proportion 0.2569,  a/b = 0.2000
+[PASS] sieve input: proportion with no prime factor in (X^a, X^b] is << a/b (X = 10^6)
+
+8/8 checks passed

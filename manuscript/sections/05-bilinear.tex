@@ -1,0 +1,281 @@
+\section{A bilinear estimate with varying residues}\label{sec:bilinear}
+
+Throughout this section a \emph{smooth weight at scale $L$} is a smooth
+function $W:\R\to\R$ supported on an interval of length $O(L)$ with
+$W^{(j)}\ll_jL^{-j}$ for every $j\ge0$. Implied constants may depend on finitely
+many of the constants in these derivative bounds. The letter $\kappa$ denotes
+an absolute positive constant, not necessarily the same at each occurrence;
+it measures losses of divisor-function size.
+
+\subsection{The pair estimate}
+
+\begin{lemma}\label{lem:pair}
+Let $r,s,v_1,v_2$ be pairwise coprime positive integers, with $s,v_1,v_2$ odd
+and cube-free. Let $\alpha_1,\alpha_2$ be integers with
+$\gcd(\alpha_i,rsv_i)=1$ and $\alpha_1\equiv\alpha_2\equiv1\pmod{\rad(s)}$.
+Let $c\mid r$, let $L\ge2$, and let $W$ be a smooth weight at scale $L$
+supported on $[L/2,3L]$. Put
+\[
+  Q=sv_1v_2,\qquad F_s=\prod_{p^k\parallel s}\gcd(v_1^2-v_2^2,\,p)^{k/2}.
+\]
+Then
+\[
+  \Sigma:=\sum_{\substack{n\in\Z\\ \gcd(n,r)=c}}W(n)\,\Kl(\alpha_1n;rsv_1)\,\Kl(\alpha_2n;rsv_2)
+  \ll\tau(rQ)^\kappa\,(cL)^{1/2}\Bigl\{Q^{1/4}\Bigl(1+\frac{LF_s}{Q}\Bigr)^{1/2}+r^{1/2}\Bigr\}.
+\]
+\end{lemma}
+
+The factor $F_s$ records the exceptional case of \cref{cor:slope} at the
+primes of the shared factor $s$. The hypothesis $\alpha_1\equiv\alpha_2\equiv1$
+modulo $\rad(s)$ is the compatibility condition; it is used only to apply
+\cref{cor:slope}.
+
+\begin{proof}
+\emph{Step 1: a shifted correlation.} We first show that for integers
+$b_1,b_2$ and any smooth weight $W_0$ at scale $L$,
+\begin{equation}\label{eq:shifted}
+  \sum_{n\in\Z}W_0(n)\prod_{i,j=1}^{2}\Kl\bigl(\alpha_i\ol r^{\,2}(n+b_j);\,sv_i\bigr)
+  \ll\tau(Q)^\kappa Q^{1/2}\Bigl(1+\frac LQ\,\mathcal E(b_1-b_2)\Bigr),
+\end{equation}
+where $\ol r$ is the inverse of $r$ modulo $Q$ and
+\[
+  \mathcal E(b)=\prod_{p^k\parallel v_1v_2}\gcd(b,p)^{k/2}
+  \prod_{p^k\parallel s}\bigl\{\gcd(v_1^2-v_2^2,p)^{k/2}+\gcd(b,p)^{k/2}\bigr\}.
+\]
+The summand is periodic modulo $Q$. Poisson summation (that is, splitting $n$
+into classes modulo $Q$ and applying the Poisson formula to each class) gives
+\[
+  \sum_{n}W_0(n)\Phi(n)=\frac1Q\sum_{h\in\Z}\widehat W_0\Bigl(\frac hQ\Bigr)
+  \sum_{x\bmod Q}\Phi(x)\,e_Q(hx),
+\]
+where $\Phi$ is the product of the four Kloosterman sums and
+$\widehat W_0(\xi)=\int_\R W_0(y)e(-\xi y)\,dy$ satisfies
+$\widehat W_0(\xi)\ll_JL(1+L\abs\xi)^{-J}$ for every $J$, by repeated
+integration by parts. By the Chinese remainder theorem and \eqref{eq:twisted},
+the complete sum over $x$ modulo $Q$ is a product of local sums modulo the
+prime powers $p^k\parallel Q$, in each of which the frequency is $h$ times a
+unit. We bound the local sums as follows.
+\begin{itemize}[leftmargin=2em]
+\item $p^k\parallel s$. All four factors are present. Their arguments are
+  $g\,\alpha_i\ol{v_i}^{\,2}(x+b_j)$ for a unit $g$ that does not depend on $i$,
+  and $\alpha_1\equiv\alpha_2\equiv1\pmod p$. \Cref{fact:fkm} (if $k=1$) or
+  \cref{lem:four,cor:slope} with $u_i=v_i$ (if $k=2$) bound the local sum by
+  $O\bigl(p^{k/2}\{\gcd(h,v_1^2-v_2^2,p)^{k/2}+\gcd(h,b_1-b_2,p)^{k/2}\}\bigr)$.
+  For $k=1$ we used that, modulo $p$, $g\alpha_1\ol{v_1}^{\,2}-g\alpha_2\ol{v_2}^{\,2}$
+  vanishes exactly when $p\mid v_1^2-v_2^2$.
+\item $p^k\parallel v_i$. Only the two factors with this $i$ involve $p$, and
+  they have the same argument up to the shift. \Cref{fact:fkm} (if $k=1$) or
+  \cref{lem:two} (if $k=2$) bound the local sum by
+  $O(p^{k/2}\gcd(h,b_1-b_2,p)^{k/2})$.
+\end{itemize}
+Multiplying, the complete sum is
+$\ll C^{\omega(Q)}Q^{1/2}\mathcal E_h$, where $\mathcal E_h$ is the product
+of the local factors in braces. For $h=0$, $\mathcal E_0=\mathcal E(b_1-b_2)$
+and $\widehat W_0(0)\ll L$, which gives the second term in \eqref{eq:shifted}.
+For $h\ne0$, each local factor is at most $2\gcd(h,p)^{k/2}\le2\gcd(h,p)$
+because $k\le2$, so $\mathcal E_h\le2^{\omega(Q)}\gcd(h,\rad Q)$. Writing
+$\gcd(h,\rad Q)=\sum_{d\mid\gcd(h,\rad Q)}\varphi(d)$,
+\[
+  \sum_{h\ne0}\Bigl\lvert\widehat W_0\Bigl(\frac hQ\Bigr)\Bigr\rvert\gcd(h,\rad Q)
+  \ll\sum_{d\mid\rad Q}\varphi(d)\,L\sum_{m\ne0}\Bigl(1+\frac{\abs m dL}{Q}\Bigr)^{-2}
+  \ll\sum_{d\mid\rad Q}\varphi(d)\,\frac Qd\le\tau(Q)\,Q .
+\]
+After division by $Q$ this gives the first term $Q^{1/2}$ in \eqref{eq:shifted}.
+
+\emph{Step 2: the case $r\ge L/2$.} By \cref{fact:weil} and
+$\gcd(\alpha_in,rsv_i)=c\gcd(n/c,sv_i)$ on the range of summation,
+\[
+  \abs\Sigma\le\tau(rQ)^2c\sum_{\substack{n\le3L\\ c\mid n}}
+  \gcd(n/c,sv_1)^{1/2}\gcd(n/c,sv_2)^{1/2}
+  \le\tau(rQ)^2c\sum_{m\le3L/c}\gcd(m,Q)\ll\tau(rQ)^3L .
+\]
+Since $L\le(cL)^{1/2}(2r)^{1/2}$ when $r\ge L/2$, the lemma follows.
+
+\emph{Step 3: separating the factor $r$.} Assume now $r<L/2$, and put
+$K=\lfloor L/r\rfloor\ge2$. By \eqref{eq:twisted},
+\[
+  \Kl(\alpha_in;rsv_i)=\Kl\bigl(\alpha_i\ol{sv_i}^{\,2}n;\,r\bigr)\,
+  \Kl\bigl(\alpha_i\ol r^{\,2}n;\,sv_i\bigr).
+\]
+Let $\Phi_r(n)$ be the product over $i=1,2$ of the first factors and
+$\Phi_Q(n)$ the product of the second factors. Both $\Phi_r(n)$ and the
+condition $\gcd(n,r)=c$ are unchanged when $n$ is replaced by $n+kr$. Shifting
+the summation variable by $kr$ and averaging over $1\le k\le K$,
+\[
+  \Sigma=\frac1K\sum_{\substack{n\in\Z\\ \gcd(n,r)=c}}\Phi_r(n)
+  \sum_{k=1}^{K}W(n+kr)\,\Phi_Q(n+kr).
+\]
+On $\gcd(n,r)=c$, \cref{fact:weil} gives $\abs{\Phi_r(n)}\le\tau(r)^2c$. The
+inner sum vanishes unless $n\in[-L,3L]$, and this interval contains $O(L/c)$
+multiples of $c$. By Cauchy--Schwarz, and then dropping the condition on $n$
+from a sum of nonnegative terms,
+\[
+  \abs\Sigma^2\ll\frac{\tau(r)^4\,cL}{K^2}\sum_{n\in\Z}
+  \Bigl\lvert\sum_{k=1}^KW(n+kr)\Phi_Q(n+kr)\Bigr\rvert^2 .
+\]
+Expanding the square produces, for each pair $(k_1,k_2)$, a sum of the form
+\eqref{eq:shifted} with $b_j=k_jr$ and $W_0(n)=W(n+k_1r)W(n+k_2r)$, which is a
+smooth weight at scale $L$ uniformly in $k_1,k_2$.
+
+\emph{Diagonal pairs} $k_1=k_2$: by the uniform bound in \cref{fact:weil},
+$\abs{\Phi_Q}\le\tau(Q)^2$, so each contributes $O(\tau(Q)^4L)$, and the $K$
+of them contribute $O(\tau(Q)^4KL)$.
+
+\emph{Off-diagonal pairs} $k_1\ne k_2$: since $\gcd(r,Q)=1$,
+$\gcd(b_1-b_2,p)=\gcd(k_1-k_2,p)$ for $p\mid Q$. Using $x+y\le2xy$ for
+$x,y\ge1$ in each factor over $p\mid s$, and $p^{k/2}\le p^k$,
+\[
+  \mathcal E(b_1-b_2)\le2^{\omega(s)}F_s\gcd(k_1-k_2,Q).
+\]
+Moreover $\sum_{k_1\ne k_2\le K}\gcd(k_1-k_2,Q)\le2K\sum_{a<K}\gcd(a,Q)\le2K^2\tau(Q)$.
+By \eqref{eq:shifted} the off-diagonal pairs contribute
+$\ll\tau(Q)^\kappa(K^2Q^{1/2}+K^2LF_sQ^{-1/2})$.
+
+Altogether
+\[
+  \abs\Sigma^2\ll\tau(rQ)^\kappa\,cL\Bigl(Q^{1/2}+\frac{LF_s}{Q^{1/2}}+\frac LK\Bigr),
+\]
+and $L/K\le2r$. Taking square roots proves the lemma.
+\end{proof}
+
+\subsection{The bilinear estimate}
+We now average \cref{lem:pair} over pairs of moduli $rsu_1^2$, $rsu_2^2$. This
+adapts \cite[Section~3]{GM}; the difference is that the residue $\alpha_u$ is
+allowed to depend on $u$.
+
+\begin{proposition}\label{prop:bilinear}
+Let $r,s$ be coprime positive integers with $s$ odd and cube-free, and let
+$L,U\ge2$. Let $\cU$ be a set of odd squarefree integers $u$ with
+$U<u^2\le2U$ and $\gcd(u,rs)=1$. For each $u\in\cU$ let $\alpha_u$ be an
+integer with
+\[
+  \gcd(\alpha_u,rsu)=1,\qquad \alpha_u\equiv1\pmodd{\rad(su)}.
+\]
+Let $\lambda_n$ be complex numbers supported on $L<n\le2L$, and let $\beta_u$ be
+complex numbers with $\abs{\beta_u}\le\tau(u)^m$ for a fixed $m\ge0$. Put
+\[
+  \Lambda_r=\sum_{c\mid r}c^{1/4}\Bigl(\sum_{\substack{L<n\le2L\\ c\mid n}}\abs{\lambda_n}^2\Bigr)^{1/2}.
+\]
+Then for every $\eps>0$ there is $\kappa=\kappa(m)$ such that
+\begin{equation}\label{eq:bilinear}
+  \sum_{u\in\cU}\beta_u\sum_{L<n\le2L}\lambda_n\Kl(\alpha_un;rsu^2)
+  \ll_{m,\eps}\tau(rs)^\kappa U^\eps\Lambda_r
+  \Bigl\{L^{1/4}\bigl(s^{1/8}U^{3/4}+r^{1/4}U^{1/2}\bigr)+L^{1/2}U^{1/4}\Bigr\}.
+\end{equation}
+The implied constant does not depend on the residues $\alpha_u$.
+\end{proposition}
+
+For comparison, the trivial bound for the left side is about
+$\Lambda_rL^{1/2}U^{1/2}$, so \eqref{eq:bilinear} gains when $L$ is large
+compared with $sU$ and with $r$.
+
+\begin{proof}
+Choose a nonnegative smooth weight $W$ at scale $L$, supported on $[L/2,3L]$,
+with $W\ge1$ on $(L,2L]$. Group the $n$ according to $c=\gcd(n,r)$ and apply
+Cauchy--Schwarz to each group. The left side of \eqref{eq:bilinear} is then
+at most $\Lambda_r\max_{c\mid r}\cQ_c^{1/2}$, where
+\[
+  \cQ_c=\frac1{\sqrt c}\sum_{\substack{n\in\Z\\ \gcd(n,r)=c}}W(n)
+  \Bigl\lvert\sum_{u\in\cU}\beta_u\Kl(\alpha_un;rsu^2)\Bigr\rvert^2 .
+\]
+Expanding the square gives diagonal terms $u_1=u_2$ and off-diagonal terms.
+
+\emph{Diagonal terms.} For $\gcd(n,r)=c$ we have
+$\gcd(\alpha_un,rsu^2)=c\gcd(n/c,su^2)$, and by \cref{fact:weil}
+\[
+  \sum_{\gcd(n,r)=c}W(n)\abs{\Kl(\alpha_un;rsu^2)}^2
+  \le\tau(rsu^2)^2c\sum_{m\le3L/c}\gcd(m,su^2)\ll\tau(rsu^2)^3L .
+\]
+There are $O(\sqrt U)$ values of $u$, so the diagonal contributes
+$\ll_{m,\eps}\tau(rs)^\kappa LU^{1/2+\eps}$ to $\cQ_c$.
+
+\emph{Off-diagonal terms.} Let $u_1\ne u_2$ be in $\cU$, let $u_0=\gcd(u_1,u_2)$,
+and write $u_1=u_0v$, $u_2=u_0w$, so that $\gcd(v,w)=1$, $v\ne w$, and, since
+the $u_i$ are squarefree, $\gcd(u_0,vw)=1$. We apply \cref{lem:pair} with
+\[
+  (r,\ s,\ v_1,\ v_2)\quad\text{replaced by}\quad(r,\ su_0^2,\ v^2,\ w^2).
+\]
+The hypotheses hold: these four numbers are pairwise coprime (because
+$\gcd(u_i,rs)=1$); $su_0^2$, $v^2$ and $w^2$ are odd and cube-free; the moduli
+are $r\cdot su_0^2\cdot v^2=rsu_1^2$ and $rsu_2^2$; and both residues are
+$\equiv1$ modulo $\rad(su_0^2)$, which divides $\rad(su_i)$. \emph{This is the
+point where compatibility is used: the common factor of the two moduli has
+grown from $s$ to $su_0^2$, and the residues still agree modulo its primes.}
+With $Q=su_0^2v^2w^2$, the square root of the factor $F_{su_0^2}$ is
+\[
+  F_{su_0^2}^{1/2}=\prod_{p^k\parallel su_0^2}\gcd(v^4-w^4,p)^{k/4}=G_{su_0^2}(v,w).
+\]
+Using $(1+x)^{1/2}\le1+x^{1/2}$, \cref{lem:pair} bounds the contribution of the
+pair, after division by $\sqrt c$ and up to $\tau(rs)^\kappa U^\eps$, by
+\[
+  L^{1/2}\bigl(Q^{1/4}+r^{1/2}\bigr)+L\,\frac{G_{su_0^2}(v,w)}{Q^{1/4}} .
+\]
+(The weights $\beta_{u_1}\beta_{u_2}$ and all divisor functions of $u_0,v,w$
+are $\ll U^\eps$.)
+
+For the first two terms: $Q=su_1^2u_2^2/u_0^2\le4sU^2$, so
+$Q^{1/4}\ll s^{1/4}U^{1/2}$, and there are $O(U)$ pairs. Their total is
+$\ll L^{1/2}(s^{1/4}U^{3/2}+r^{1/2}U)$.
+
+For the last term, fix $u_0$. Then $v,w$ lie in $(V,\sqrt2V]$ with
+$V=\sqrt U/u_0$, and
+\[
+  Q^{1/4}=s^{1/4}u_0^{1/2}(vw)^{1/2}\asymp s^{1/4}U^{1/2}u_0^{-1/2}.
+\]
+If $V<1$ there is at most one possible value of $v$ and no pair with $v\ne w$.
+Otherwise \cref{lem:Gavg} gives
+\[
+  \sum_{\substack{v,w\in(V,\sqrt2V]\\ v\ne w}}\frac{G_{su_0^2}(v,w)}{Q^{1/4}}
+  \ll\frac{\tau(su_0^2)^2\,(U/u_0^2)\log(2U)}{s^{1/4}U^{1/2}u_0^{-1/2}}
+  \le\tau(s)^2\tau(u_0)^4\,s^{-1/4}U^{1/2}\log(2U)\,u_0^{-3/2}.
+\]
+The series $\sum_{u_0}\tau(u_0)^4u_0^{-3/2}$ converges, so these terms total
+$\ll_\eps\tau(s)^2LU^{1/2+\eps}$.
+
+Combining the three contributions,
+\[
+  \cQ_c\ll_{m,\eps}\tau(rs)^\kappa U^\eps\bigl\{LU^{1/2}+L^{1/2}(s^{1/4}U^{3/2}+r^{1/2}U)\bigr\},
+\]
+uniformly in $c$. Taking square roots and multiplying by $\Lambda_r$ gives
+\eqref{eq:bilinear}.
+\end{proof}
+
+\begin{corollary}\label{cor:bilinear}
+Under the hypotheses of \cref{prop:bilinear}, assume also
+$\abs{\lambda_n}\le\tau(n)^m$, and let $\cB$ be the left side of
+\eqref{eq:bilinear}. Then
+\[
+  \cB\ll_{m,\eps}\tau(rs)^\kappa\bigl(\log(2+L)\bigr)^\kappa U^\eps
+  \bigl\{L^{3/4}s^{1/8}U^{3/4}+L^{3/4}r^{1/4}U^{1/2}+LU^{1/4}\bigr\}.
+\]
+\end{corollary}
+
+\begin{proof}
+For $c\mid r$, using $\tau(cj)\le\tau(c)\tau(j)$ and
+$\sum_{j\le Y}\tau(j)^{2m}\ll Y(\log 2Y)^{4^m}$,
+\[
+  \sum_{\substack{L<n\le2L\\ c\mid n}}\tau(n)^{2m}\le\tau(c)^{2m}\sum_{j\le2L/c}\tau(j)^{2m}
+  \ll\tau(c)^{2m}\frac Lc\bigl(\log(2+L)\bigr)^{4^m}.
+\]
+Hence $\Lambda_r\ll L^{1/2}(\log(2+L))^\kappa\sum_{c\mid r}c^{-1/4}\tau(c)^m
+\le\tau(r)^{m+1}L^{1/2}(\log(2+L))^\kappa$. Insert this into \eqref{eq:bilinear}.
+\end{proof}
+
+\begin{remark}\label{rem:sign}
+Two extensions are needed in \cref{sec:factorable}.
+\begin{enumerate}[leftmargin=2em]
+\item \Cref{lem:pair}, \cref{prop:bilinear} and \cref{cor:bilinear} remain true
+  if every congruence $\alpha\equiv1$ in their hypotheses is replaced by
+  $\alpha\equiv\varsigma$, for a fixed sign $\varsigma\in\{1,-1\}$. Indeed, in
+  \cref{cor:slope} and in the case $k=1$ of the proof of \cref{lem:pair} the
+  common factor $\varsigma$ cancels, and the exceptional condition is unchanged.
+\item \Cref{cor:bilinear} remains true, with a different constant, for
+  $1/2\le L<2$ or $1/2\le U<2$. If $L<2$, there are at most three indices $n$,
+  all at most $4$; bounding each Kloosterman sum by \cref{fact:weil} and
+  counting the $O(\sqrt U)$ values of $u$ gives
+  $\cB\ll\tau(rs)^\kappa U^{1/2+\eps}$, which is smaller than the first term.
+  If $U<2$, then $\cU\subseteq\{1\}$, and \cref{fact:weil} gives
+  $\cB\ll\tau(rs)^\kappa\sum_{n\le2L}\tau(n)^m\gcd(n,r)^{1/2}
+  \ll\tau(r)^\kappa\tau(s)L(\log(2+L))^\kappa$.
+\end{enumerate}
+\end{remark}

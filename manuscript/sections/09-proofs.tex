@@ -1,0 +1,90 @@
+\section{Removing the smoothing: proofs of the main results}\label{sec:proofs}
+
+It remains to pass from the smoothed deviations to the sharp deviations
+$\Delta(t;n^2,a)$, whose endpoint $t$ may depend on $n$ and $a$. The only additional input is an upper bound for divisor sums over
+short intervals in progressions.
+
+\begin{fact}[Shiu]\label{fact:shiu}
+Fix $\epsilon_0>0$. For $q\ge1$, $a$ coprime to $q$ and $x\ge y\ge1$ with
+$y/q\ge x^{\epsilon_0}$,
+\[
+  \sum_{\substack{x-y<k\le x\\ k\equiv a\pmodd q}}\tau(k)\ll_{\epsilon_0}\frac yq\log(2x).
+\]
+\end{fact}
+
+This is a weakened form of Shiu's theorem \cite{Shiu}, as stated in
+\cite[Theorem~20.3]{Kou}; we have replaced its Euler factor by the bound
+$\log(2x)$, using $\sum_{p\le x}1/p\le\log\log x+O(1)$. Averaging over the
+primitive classes $a$ gives the same bound for
+$\varphi(q)^{-1}\sum_{x-y<k\le x,\ \gcd(k,q)=1}\tau(k)$. We call these two
+sums the \emph{progression mass} and the \emph{average mass} of the interval.
+
+\begin{proof}[Proof of \cref{thm:main}]
+For fixed $n$, the function $t\mapsto\Delta(t;n^2,a)$ is a step function with
+jumps at integers, and $\cA_n$ is finite. So for each $n\le X$ we may choose
+$a_n\in\cA_n$ and $0\le t_n\le2Xn^2$ at which the maximum and supremum in the
+theorem are attained. All bounds below are independent of these choices.
+
+\emph{A uniform bound.} Apply \cref{fact:shiu} with $\epsilon_0=1/4$ and
+$x=y=2Xn^2\le2X^3$: here $y/q=2X\ge(2X^3)^{1/4}$ for large $X$. By positivity,
+the progression sum and the coprime average up to any $t\le2Xn^2$ are therefore
+$O(X\log X)$, uniformly in $n$ and in the primitive class. Hence
+$\abs{\Delta(t_n;n^2,a_n)}\ll X\log X$ for every $n\le X$.
+
+\emph{Discarding a few moduli.} Fix $\eta\in(0,10^{-3})$ and $\delta\in(0,1)$.
+By \cref{lem:good} and the uniform bound, the $n\le X$ outside $\cG_\eta(X)$
+contribute $O(\eta X^2\log X)+o_\eta(X^2\log X)$. The $n<\delta X$ contribute
+$O(\delta X^2\log X)$.
+
+\emph{Short endpoints.} Fix $\rho$ with $0<\rho<\delta^2/100$, and consider
+$n\ge\delta X$, so that $n^2\ge\delta^2X^2$. If $t_n\le4\rho X^3$, bound the
+progression sum and the coprime average by their masses up to $4\rho X^3$.
+\Cref{fact:shiu}, with $x=y=4\rho X^3$ (and $y/n^2\ge4\rho X\ge x^{1/4}$ for large
+$X$), shows that each is
+\begin{equation}\label{eq:small-mass}
+  O\bigl(\rho\delta^{-2}X\log X\bigr).
+\end{equation}
+
+\emph{Long endpoints.} If $t_n>4\rho X^3$, then $t_n/X^3\in(4\rho,2]$. Cover
+$[4\rho,2]$ by finitely many cells $[z_j,z_j+\rho]$ with $z_j\ge4\rho$. For
+each cell choose a smooth $\psi_j:\R\to[0,1]$ supported in $[\rho,z_j+\rho]$
+and equal to $1$ on $[2\rho,z_j-\rho]$; it has compact support in $(0,3)$. The
+number of cells and the functions $\psi_j$ depend only on $\rho$, not on $X$.
+If $t_n/X^3$ lies in the cell of $z_j$, then $\one_{k\le t_n}$ and
+$\psi_j(k/X^3)$ agree except when
+\[
+  0<k\le2\rho X^3\qquad\text{or}\qquad t_n-2\rho X^3\le k\le t_n+2\rho X^3 .
+\]
+(Below $2\rho X^3$ the function $\psi_j$ may differ from $1$; between
+$2\rho X^3$ and $(z_j-\rho)X^3\ge t_n-2\rho X^3$ both equal $1$; above
+$(z_j+\rho)X^3\le t_n+2\rho X^3$ both vanish.) Apply \cref{fact:shiu} to the
+first interval and to an interval of length $5\rho X^3$ containing the second.
+All endpoints are at most $3X^3$, and the length divided by $n^2$ is at least
+$2\rho X$, so the hypothesis holds for large $X$. Both masses of both
+intervals satisfy \eqref{eq:small-mass}, and therefore
+\[
+  \abs{\Delta(t_n;n^2,a_n)}\le\abs{\Delta_{\psi_j}(X^3;n^2,a_n)}+O(\rho\delta^{-2}X\log X).
+\]
+
+\emph{Summing.} Summing over the good $n\ge\delta X$, and bounding the smoothed
+terms for each of the finitely many $\psi_j$ by \cref{prop:good} (which allows
+the maximum over $\cA_n$ and any subset of $\cG_\eta(X)$), we obtain
+$O_{\eta,\delta,\rho}(X^{2-\varpi_\eta})$ from the smoothed terms. The choice of
+cell, residue and endpoint may vary with $n$. Collecting all contributions
+and dividing by $X^2\log X$,
+\[
+  \limsup_{X\to\infty}\frac1{X^2\log X}\sum_{n\le X}\ \max_{a\in\cA_n}\ \sup_{0\le t\le2Xn^2}
+  \abs{\Delta(t;n^2,a)}\ll\eta+\delta+\rho\delta^{-2},
+\]
+with an absolute implied constant. Let $\rho\to0$ with $\eta,\delta$ fixed,
+and then let $\eta,\delta\to0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:cubic}]
+For each $n$ the residue $n+1$ lies in $\cA_n$. For $X\ge2$ we have
+$n+1\le2n^2\le Xn^2$, so $T_n=Xn^2+n+1\le2Xn^2$. Hence
+$\abs{R(X,X)}\le\sum_{n\le X}\max_{a\in\cA_n}\sup_{t\le2Xn^2}\abs{\Delta(t;n^2,a)}$,
+which is $o(X^2\log X)$ by \cref{thm:main}. Inserting this into
+\eqref{eq:SXX} gives $S(X,X)=3CX^2\log X+o(X^2\log X)$, which is
+\eqref{eq:cubic}.
+\end{proof}

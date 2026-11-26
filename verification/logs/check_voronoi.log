@@ -1,0 +1,14 @@
+      q=  4 a=  1  Delta_psi = +0.00000000   Voronoi side = +0.00000000
+      q=  4 a=  3  Delta_psi = -0.00000000   Voronoi side = -0.00000000
+      q=  9 a=  4  Delta_psi = -0.05409604   Voronoi side = -0.05409604
+      q=  9 a=  7  Delta_psi = +0.04409949   Voronoi side = +0.04409949
+      q= 12 a=  7  Delta_psi = +0.12799406   Voronoi side = +0.12799406
+      q= 25 a=  6  Delta_psi = +0.34955343   Voronoi side = +0.34955343
+      q= 25 a= 11  Delta_psi = +6.08556356   Voronoi side = +6.08556356
+      q= 18 a=  7  Delta_psi = +2.01522831   Voronoi side = +2.01522831
+      q= 49 a=  8  Delta_psi = +7.50823961   Voronoi side = +7.50823961
+      q= 36 a=  7  Delta_psi = +1.10664548   Voronoi side = +1.10664548
+[PASS] Voronoi identity for Delta_psi(T; q, a), T = 3000, ten (q, a)  -- max relative difference 5.85e-13
+[PASS] swapping the signs of the two Kloosterman arguments breaks the identity  -- max relative difference 4.63e+00
+
+2/2 checks passed

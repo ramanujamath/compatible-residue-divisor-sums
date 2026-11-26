@@ -1,0 +1,136 @@
+\section{The polynomial divisor sum}\label{sec:polynomial}
+
+This section shows that \cref{cor:cubic} follows once a certain sum of
+deviations $\Delta$ is small. Everything here is elementary.
+
+\subsection{An exact reduction}
+For positive integers $M,N$ and $n$ put $T_n=Mn^2+n+1$,
+\[
+  R(M,N)=\sum_{n\le N}\Delta(T_n;\,n^2,\,n+1),
+  \qquad
+  \cM(M,N)=\sum_{n\le N}\frac{1}{\varphi(n^2)}
+  \sum_{\substack{k\le T_n\\ \gcd(k,n)=1}}\tau(k).
+\]
+Here $\varphi(1)=1$; note also that $\gcd(k,n^2)=1$ if and only if
+$\gcd(k,n)=1$. The quantity $\cM(M,N)$ is the main term and $R(M,N)$ collects
+the deviations.
+
+\begin{proposition}\label{prop:reduction}
+For all positive integers $M,N$,
+\[
+  S(M,N)=\cM(M,N)+R(M,N)-1-\sum_{n\le N}\tau(n+1).
+\]
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:Delta}, $\cM(M,N)+R(M,N)=\sum_{n\le N}P_n$, where
+$P_n=\sum_{k\le T_n,\,k\equiv n+1\ (n^2)}\tau(k)$. For $n\ge2$ we have
+$n+1\le n^2$, so the positive integers $k\le T_n$ with $k\equiv n+1\pmod{n^2}$
+are exactly $k=mn^2+n+1$ with $0\le m\le M$. Hence $P_n$ is the $n$-th inner
+sum of $S(M,N)$ plus the term $m=0$, which is $\tau(n+1)$. For $n=1$ the
+condition is empty and $P_1=\sum_{k\le M+2}\tau(k)$, while the inner sum of
+$S$ is $\sum_{3\le k\le M+2}\tau(k)$; the difference is
+$\tau(1)+\tau(2)=1+\tau(n+1)$.
+\end{proof}
+
+\subsection{The main term}
+Let $\gamma=\lim_{J\to\infty}\bigl(\sum_{j\le J}1/j-\log J\bigr)$ be Euler's
+constant, and let $\zeta'(2)=-\sum_{k\ge1}(\log k)/k^2$. Put
+\[
+  C=\frac{1}{\zeta(2)},\qquad B=2\gamma-3-2\,\frac{\zeta'(2)}{\zeta(2)}.
+\]
+Numerically, $C=0.6079\ldots$ and $B=-0.7056\ldots$.
+
+\begin{proposition}\label{prop:mainterm}
+For integers $M,N\ge2$ and every fixed $\eps>0$,
+\[
+  S(M,N)=CMN\{\log(MN^2)+B\}+R(M,N)
+  +O_\eps\bigl(M\log^3(2MN)+N\log(2N)+\sqrt M\,N^\eps\bigr).
+\]
+In particular,
+\begin{equation}\label{eq:SXX}
+  S(X,X)=CX^2(3\log X+B)+R(X,X)+O\bigl(X\log^3(2X)\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We use three multiplicative functions:
+\[
+  \vartheta(n)=\frac{\varphi(n)}{n}=\prod_{p\mid n}\Bigl(1-\frac1p\Bigr),\qquad
+  \cL(n)=\sum_{p\mid n}\frac{\log p}{p-1},\qquad
+  E(n)=\prod_{p\mid n}\bigl(1+p^{-1/2}\bigr)^2 .
+\]
+Let $\cD(y)=\sum_{k\le y}\tau(k)$. Dirichlet's hyperbola method gives
+$\cD(y)=y(\log y+2\gamma-1)+O(\sqrt y)$ for $y\ge1$. With $\cD(y)=0$ for
+$0<y<1$ the same estimate holds there as well, because $y\abs{\log y}\ll\sqrt y$.
+
+\emph{Step 1: the coprime divisor sum.} Write $k=k_1k_2$. The condition
+$\gcd(k,n)=1$ means that neither $k_1$ nor $k_2$ has a prime factor dividing
+$n$. Detecting this with $\sum_{u\mid\gcd(k_1,\rad n)}\mu(u)$ and the same
+for $k_2$ gives
+\[
+  \cD_n(t):=\sum_{\substack{k\le t\\ \gcd(k,n)=1}}\tau(k)
+  =\sum_{u,v\mid\rad(n)}\mu(u)\mu(v)\,\cD\Bigl(\frac{t}{uv}\Bigr).
+\]
+Inserting the asymptotic for $\cD$ and using
+\[
+  \sum_{u\mid\rad(n)}\frac{\mu(u)}{u}=\vartheta(n),\qquad
+  \sum_{u\mid\rad(n)}\frac{\mu(u)\log u}{u}=-\vartheta(n)\cL(n),
+\]
+we obtain, uniformly for $t\ge1$,
+\begin{equation}\label{eq:coprime-sum}
+  \cD_n(t)=t\,\vartheta(n)^2\{\log t+2\gamma-1+2\cL(n)\}+O\bigl(\sqrt t\,E(n)\bigr).
+\end{equation}
+The error term comes from $\sum_{u,v\mid\rad n}\sqrt{t/(uv)}=\sqrt t\,E(n)$.
+
+\emph{Step 2: one modulus.} Divide \eqref{eq:coprime-sum} by
+$\varphi(n^2)=n^2\vartheta(n)$. At $t=Mn^2$ the main term becomes
+\[
+  M\vartheta(n)\{\log M+2\log n+2\gamma-1+2\cL(n)\}.
+\]
+Moving the endpoint from $Mn^2$ to $T_n=Mn^2+n+1$ changes this by
+$O(\log(2MN)/n)$, because the derivative in $t$ of the main term, divided by
+$\varphi(n^2)$, is $O(\log(2MN)/n^2)$; here we used $\cL(n)\le\log n$ and
+$\vartheta(n)\le1$. Next, $E(n)/\vartheta(n)\ll_\eps n^\eps$, because each prime
+factor contributes $(1+p^{-1/2})^2(1-1/p)^{-1}$, which is at most $p^\eps$ for
+all but finitely many $p$. So the error term in \eqref{eq:coprime-sum}
+contributes $O_\eps(\sqrt M n^{\eps-1})$ for each $n$, and $O_\eps(\sqrt M N^\eps)$
+in total. The endpoint changes contribute $O(\log^2(2MN))$ in total.
+
+\emph{Step 3: averages over $n$.} From $\vartheta(n)=\sum_{d\mid n}\mu(d)/d$ we get
+\begin{align}
+  \sum_{n\le N}\vartheta(n)&=CN+O(\log 2N),\label{eq:avg1}\\
+  \sum_{n\le N}\vartheta(n)\log n&=CN(\log N-1)+O(\log^2 2N),\label{eq:avg2}
+\end{align}
+the second by partial summation. For a prime $p\le N$, the same expansion
+gives
+\[
+  \sum_{\substack{n\le N\\ p\mid n}}\vartheta(n)
+  =N\sum_{d\ge1}\frac{\mu(d)}{d\,[d,p]}+O(\log 2N)=\frac{CN}{p+1}+O(\log 2N),
+\]
+uniformly in $p$: the rounding errors total $O(\sum_{d\le N}1/d)$, the tail of
+the series beyond $d=N$ is $O(1)$ because $[d,p]\ge d$, and the series is
+evaluated by its Euler product. Summing over $p\le N$ with weight
+$\log p/(p-1)$, and using $\sum_{p\le N}\log p/(p-1)\ll\log 2N$, gives
+\begin{equation}\label{eq:avg3}
+  \sum_{n\le N}\vartheta(n)\cL(n)
+  =CN\sum_{p\le N}\frac{\log p}{p^2-1}+O(\log^2 2N)
+  =CN\sum_{p}\frac{\log p}{p^2-1}+O(\log^2 2N).
+\end{equation}
+The tail $p>N$ costs $O(\log(2N)/N)$ after multiplication by $N$, i.e. $O(\log 2N)$.
+Taking the logarithmic derivative of $\zeta(s)=\prod_p(1-p^{-s})^{-1}$ at $s=2$
+gives $\sum_p\log p/(p^2-1)=-\zeta'(2)/\zeta(2)$.
+
+\emph{Step 4: assembly.} By Steps 2 and 3,
+\[
+  \cM(M,N)=CMN\{\log M+2(\log N-1)+2\gamma-1-2\zeta'(2)/\zeta(2)\}
+  +O_\eps\bigl(M\log^3(2MN)+\sqrt M N^\eps\bigr),
+\]
+and the bracket equals $\log(MN^2)+B$. Finally
+$\sum_{n\le N}\tau(n+1)\ll N\log 2N$, and \cref{prop:reduction} completes the
+proof. For \eqref{eq:SXX} take $M=N=X$ and $\eps=1/2$.
+\end{proof}
+
+By \eqref{eq:SXX}, \cref{cor:cubic} is equivalent to
+$R(X,X)=o(X^2\log X)$. This is deduced from \cref{thm:main} in
+\cref{sec:proofs}.

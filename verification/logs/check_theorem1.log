@@ -1,0 +1,11 @@
+      X=  10  sum D_n/(X^2 log X) = 0.3620   (all primitive classes: 0.3638)   S/(3CX^2 log X) = 0.9906   S/(CX^2(3log X + B)) = 1.1033
+      X=  20  sum D_n/(X^2 log X) = 0.2782   (all primitive classes: 0.3031)   S/(3CX^2 log X) = 0.9550   S/(CX^2(3log X + B)) = 1.0363
+      X=  40  sum D_n/(X^2 log X) = 0.2223   (all primitive classes: 0.2441)   S/(3CX^2 log X) = 0.9397   S/(CX^2(3log X + B)) = 1.0037
+      X=  60  sum D_n/(X^2 log X) = 0.1900   (all primitive classes: 0.2193)   S/(3CX^2 log X) = 0.9393   S/(CX^2(3log X + B)) = 0.9965
+      X=  80  sum D_n/(X^2 log X) = 0.1710   (all primitive classes: 0.1991)   S/(3CX^2 log X) = 0.9422   S/(CX^2(3log X + B)) = 0.9957
+      X= 100  sum D_n/(X^2 log X) = 0.1585   (all primitive classes: 0.1849)   S/(3CX^2 log X) = 0.9432   S/(CX^2(3log X + B)) = 0.9940
+      X= 120  sum D_n/(X^2 log X) = 0.1506   (all primitive classes: 0.1757)   S/(3CX^2 log X) = 0.9451   S/(CX^2(3log X + B)) = 0.9939
+[PASS] Theorem 1.1 (numerical): normalized sum is small and decreasing for X >= 20  -- ratios 0.362, 0.278, 0.222, 0.190, 0.171, 0.159, 0.151
+[PASS] decay rate of the normalized sum is roughly a negative power of X  -- fitted exponent -0.357
+
+2/2 checks passed

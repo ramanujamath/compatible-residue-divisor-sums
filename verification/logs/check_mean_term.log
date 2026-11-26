@@ -1,0 +1,20 @@
+[PASS] zeta'(2) by Euler-Maclaurin  -- -0.937548254315844
+[PASS] sum_p log p/(p^2-1) = -zeta'(2)/zeta(2) (primes < 10^7, tail < 1e-6)  -- 0.569960893 vs 0.569960993
+   C = 0.607927101854, B = -0.705646684008
+[PASS] A_n: n^2/rad(n) classes, all coprime to n, contains n+1 (n < 120)
+[PASS] Proposition 2.1: S = M(M,N) + R(M,N) - 1 - sum tau(n+1), exactly (M,N <= 40)
+[PASS] coprime divisor sum = sum_{u,v | rad n} mu(u)mu(v) D(t/uv) (n < 60)
+[PASS] (2.2): coprime sum = t theta^2 {log t + 2gamma - 1 + 2L(n)} + O(sqrt(t) E(n))  -- max |error| / (sqrt(t) E(n)) = 0.846
+[PASS] (2.3): sum_{n<=N} theta(n) = C N + O(log 2N)  -- max ratio 0.030
+[PASS] (2.4): sum theta(n) log n = C N (log N - 1) + O(log^2 2N)  -- max ratio 0.036
+[PASS] sum_{n<=N, p|n} theta(n) = C N/(p+1) + O(log 2N)  -- max ratio 0.022
+[PASS] (2.5): sum theta(n) L(n) = C N sum_{p<=N} log p/(p^2-1) + O(log^3 2N)  -- max ratio 0.0005
+      M=   50 N=   50  S=       16789  main=       16764.2  R=        17.0  err/scale=+0.0002
+      M=  100 N=  100  S=       79220  main=       79698.4  R=      -206.1  err/scale=-0.0028
+      M=  200 N=  100  S=      166958  main=      167824.5  R=      -758.0  err/scale=-0.0005
+      M=  100 N=  200  S=      174358  main=      176252.1  R=     -1386.3  err/scale=-0.0042
+      M=  300 N=  300  S=      890450  main=      897612.3  R=     -6311.3  err/scale=-0.0016
+      M= 1000 N=   30  S=      239534  main=      237173.7  R=        86.8  err/scale=+0.0017
+[PASS] Proposition 2.2: S - C M N{log(MN^2)+B} - R = O(M log^3 + N log N + sqrt(M) N^eps)  -- max |err|/scale = 0.0042
+
+11/11 checks passed

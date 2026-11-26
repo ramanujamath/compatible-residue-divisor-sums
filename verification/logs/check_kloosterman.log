@@ -1,0 +1,29 @@
+[PASS] Kl_2(A;q) is real (q < 200, all A)  -- max |Im| = 2.1e-15
+[PASS] Estermann-Weil bound |Kl_2(A;q)| <= tau(q)(A,q)^{1/2} (q < 200, all A)  -- max ratio 1.0000
+[PASS] uniform bound |Kl_2(A;Q)| <= 2^omega(Q), odd cube-free Q < 200, all A
+[PASS] twisted multiplicativity Kl(A;ab) = Kl(bbar^2 A;a) Kl(abar^2 A;b)
+[PASS] Kl_2(A;p^2) = sum_{y mod p, y^2 = A (mod p)} e_{p^2}(A ybar + y), p <= 17
+[PASS] the draft's printed condition y^{-2} = A fails (as it should) for some p  -- 212 mismatches; correct only for p = 3, 5 where y^4 = 1
+[PASS] Kl_2(A;p^2) = 0 when p | A
+[PASS] Lemma 3.2 (four Kl_2 mod p^2) for p = 3 (exhaustive)  -- max |sum| / (p{...}) = 1.803 (proof gives <= 16)
+[PASS] Lemma 3.2 (four Kl_2 mod p^2) for p = 5 (exhaustive)  -- max |sum| / (p{...}) = 2.744 (proof gives <= 16)
+[PASS] Lemma 3.2 (four Kl_2 mod p^2) for p = 7 (exhaustive)  -- max |sum| / (p{...}) = 2.804 (proof gives <= 16)
+[PASS] Lemma 3.2 (four Kl_2 mod p^2) for p = 11 (A1 subsampled)  -- max |sum| / (p{...}) = 2.971 (proof gives <= 16)
+[PASS] Lemma 3.4 (two Kl_2 mod p^2) for p = 3 (exhaustive)  -- max ratio 1.000 (proof gives <= 4)
+[PASS] Lemma 3.4 (two Kl_2 mod p^2) for p = 5 (exhaustive)  -- max ratio 1.000 (proof gives <= 4)
+[PASS] Lemma 3.4 (two Kl_2 mod p^2) for p = 7 (exhaustive)  -- max ratio 1.000 (proof gives <= 4)
+[PASS] Lemma 3.4 (two Kl_2 mod p^2) for p = 11 (exhaustive)  -- max ratio 1.999 (proof gives <= 4)
+[PASS] Lemma 3.4 (two Kl_2 mod p^2) for p = 13 (exhaustive)  -- max ratio 2.000 (proof gives <= 4)
+[PASS] prime-modulus correlation bounds (Fact F2) for p = 3  -- max ratios: two-factor 0.667, four-factor 0.481
+[PASS] prime-modulus correlation bounds (Fact F2) for p = 5  -- max ratios: two-factor 1.117, four-factor 1.160
+[PASS] prime-modulus correlation bounds (Fact F2) for p = 7  -- max ratios: two-factor 1.288, four-factor 1.623
+[PASS] prime-modulus correlation bounds (Fact F2) for p = 11  -- max ratios: two-factor 1.605, four-factor 2.181
+[PASS] prime-modulus correlation bounds (Fact F2) for p = 13  -- max ratios: two-factor 1.704, four-factor 1.928
+[PASS] prime-modulus correlation bounds (Fact F2) for p = 17  -- max ratios: two-factor 1.691, four-factor 2.559
+[PASS] prime-modulus correlation bounds (Fact F2) for p = 29  -- max ratios: two-factor 2.115, four-factor 2.541
+[PASS] prime-modulus correlation bounds (Fact F2) for p = 41  -- max ratios: two-factor 2.345, four-factor 3.136
+[PASS] prime-modulus correlation bounds (Fact F2) for p = 61  -- max ratios: two-factor 2.905, four-factor 3.141
+[PASS] Corollary 3.3: A1 - A2 = g(u2^2 - u1^2)/(u1 u2)^2 mod p, same zero set
+[PASS] average of Kl_2(+-a l; t) over units a is mu(t)c_t(l)/(sqrt(t)phi(t)), t < 80
+
+27/27 checks passed

@@ -1,0 +1,36 @@
+\section{The range reached by the classical estimate}\label{app:classical}
+
+For comparison we record what the classical uniform estimate gives. It is
+recalled in the introduction of \cite{GM}:
+
+\begin{fact}\label{fact:classical}
+For $q\le t$ and $a$ coprime to $q$,
+$\Delta(t;q,a)\ll_\eps t^\eps\bigl(q^{1/2}+t^{1/3}\bigr)$.
+\end{fact}
+
+Applying it to each term of $R(M,N)$, with $t=T_n\le3MN^2$ and $q=n^2$, and
+bounding the sum of absolute values (no cancellation between the terms is
+used), gives
+\begin{equation}\label{eq:R-classical}
+  R(M,N)\ll_\eps(MN)^\eps\bigl\{N^2+M^{1/3}N^{5/3}\bigr\}.
+\end{equation}
+
+\begin{corollary}\label{cor:rect}
+Fix $\lambda>1$ and let $M=\lfloor N^\lambda\rfloor$. Then
+\[
+  S(M,N)=CMN\{\log(MN^2)+B\}+O_\lambda\bigl(MN^{1-\sigma_\lambda}\bigr),
+  \qquad\sigma_\lambda=\min\Bigl\{\frac12,\ \frac{\lambda-1}3\Bigr\}.
+\]
+\end{corollary}
+
+\begin{proof}
+The main term has size $N^{\lambda+1}\log N$. The two terms of
+\eqref{eq:R-classical} have exponents $2$ and $(\lambda+5)/3$ in $N$, which fall
+short of $\lambda+1$ by $\lambda-1$ and $2(\lambda-1)/3$. The error terms of
+\cref{prop:mainterm} have exponents $\lambda$, $1$ and $\lambda/2+\eps$, which
+fall short by $1$, $\lambda$ and $1+\lambda/2-\eps$. All of these gaps exceed
+$\sigma_\lambda$, so it suffices to take $\eps$ small in terms of $\lambda$.
+\end{proof}
+
+When $M=N$, \eqref{eq:R-classical} gives only $R(N,N)\ll N^{2+\eps}$, which is
+larger than the main term; it does not yield \eqref{eq:cubic}.

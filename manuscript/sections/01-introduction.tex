@@ -1,0 +1,144 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\tau(k)$ be the number of positive divisors of a positive integer $k$.
+How evenly is $\tau$ spread over the residue classes modulo a given integer
+$q$? Only classes $a$ with $\gcd(a,q)=1$ can be compared fairly, since $\tau$
+behaves differently on multiples of the prime factors of $q$. Let $\varphi(q)$
+be the number of residue classes modulo $q$ that are coprime to $q$. For a
+real number $t\ge0$, a positive integer $q$ and an integer $a$ coprime to $q$,
+we measure the deviation of the class $a$ from the average coprime class by
+\begin{equation}\label{eq:Delta}
+  \Delta(t;q,a)=\sum_{\substack{k\le t\\ k\equiv a\pmodd q}}\tau(k)
+  -\frac{1}{\varphi(q)}\sum_{\substack{k\le t\\ \gcd(k,q)=1}}\tau(k).
+\end{equation}
+Here and below, $k$ runs over positive integers. Each of the two sums in
+\eqref{eq:Delta} has size about $(t/q)\log t$, so $\Delta$ is small when it is
+of smaller order than that.
+
+We study square moduli $q=n^2$ and a special family of classes. Let $\rad(n)$
+be the product of the distinct primes dividing $n$, with $\rad(1)=1$, and put
+\[
+  \cA_n=\{a\bmod n^2:\ a\equiv1\pmodd{\rad(n)}\}.
+\]
+In words, $a$ lies in $\cA_n$ when $a\equiv1\pmod p$ for every prime $p\mid n$.
+We call these classes \emph{compatible}. They are coprime to $n$, and there are
+$n^2/\rad(n)$ of them. The main result is that the largest deviation in a
+compatible class, measured up to an endpoint of size about $Xn^2$, is on
+average smaller than the trivial bound.
+
+\begin{theorem}\label{thm:main}
+As $X\to\infty$ through positive integers,
+\[
+  \sum_{n\le X}\ \max_{a\in\cA_n}\ \sup_{0\le t\le 2Xn^2}\abs{\Delta(t;n^2,a)}
+  =o(X^2\log X).
+\]
+\end{theorem}
+
+Three features of this statement matter. First, the maximum over classes is
+inside the sum, so a different worst class may be chosen for every $n$.
+Second, the endpoint $t$ may also depend on $n$ and on the class. Third, the
+maximum runs only over the compatible classes $\cA_n$, not over all classes
+coprime to $n$. For comparison, Shiu's bound (\cref{fact:shiu} below) shows
+that every term of the sum is $O(X\log X)$, so the whole sum is trivially
+$O(X^2\log X)$; \cref{thm:main} saves a factor tending to zero over this.
+
+\subsection{An application}
+For positive integers $M,N$ put
+\[
+  S(M,N)=\sum_{m=1}^{M}\sum_{n=1}^{N}\tau(mn^2+n+1).
+\]
+Let $\zeta(s)=\sum_{k\ge1}k^{-s}$ for real $s>1$; thus $\zeta(2)=\pi^2/6$.
+
+\begin{corollary}\label{cor:cubic}
+As $X\to\infty$ through positive integers,
+\begin{equation}\label{eq:cubic}
+  S(X,X)\sim\frac{3}{\zeta(2)}\,X^2\log X .
+\end{equation}
+\end{corollary}
+
+The connection with \cref{thm:main} is simple. For fixed $n$, the values
+$mn^2+n+1$ with $1\le m\le X$ run through the residue class $n+1$ modulo
+$n^2$, and this class is compatible: $n+1\equiv1\pmod p$ for every prime
+$p\mid n$. Summing over $m$ therefore gives a divisor sum over one class
+modulo $n^2$, with a class that changes with $n$. \Cref{sec:polynomial}
+computes the expected main term exactly, and \cref{thm:main} shows that the
+deviations from it are negligible in total.
+
+\subsection{Relation to earlier work}
+Grimmelt and Merikoski \cite[Theorem~1.2]{GM} proved the asymptotic formula
+for $\sum_{m,n\le X}\tau(mn^2+1)$, with an explicit error term. In that case
+the class is $1$ modulo $n^2$ for every $n$. In their Remark~1.2(2) they
+discuss the polynomials $mn^2+P(n)$ and point out that these require
+control of the maximum of $\abs{\Delta}$ over classes, uniformly in the
+modulus. Replacing $1$ by a fixed constant is covered by their method. Our
+polynomial $mn^2+n+1$ has a class $n+1$ that varies with $n$. \Cref{thm:main}
+supplies the needed maximum, but only over the compatible classes $\cA_n$. It
+does not give the maximum over all coprime classes that their remark asks for.
+
+The difference from \cite[Theorem~1.4]{GM} lies in the order of the
+quantifiers. A bound that holds uniformly for each fixed class $a$ does not
+allow the class to be chosen separately for each modulus inside a sum of
+absolute values. Our argument does allow this, within $\cA_n$.
+
+The analytic method is that of \cite{GM}. We need two new ingredients.
+\begin{itemize}[leftmargin=2em]
+\item \Cref{lem:four} sharpens the bound for correlations of Kloosterman sums
+  modulo $p^2$ from \cite[Lemma~2.2, eq.~(2.5)]{GM}: the exceptional factor
+  $A_1^2-A_2^2$ there is replaced by $A_1-A_2$.
+\item \Cref{prop:bilinear} carries a varying residue through the bilinear
+  estimate of \cite[Section~3]{GM}.
+\end{itemize}
+Compatibility is used at exactly one point. When two moduli share a prime
+$p$, compatibility makes the two residues agree modulo $p$. The exceptional
+case of the correlation bound then depends only on the parts of the moduli
+that differ, just as it does for a fixed residue (see the discussion after
+\cref{cor:slope}).
+
+We give the prime-square correlation estimate, the bilinear estimate and the
+passage through the Voronoi summation formula in full. The final step fixes
+all auxiliary parameters before letting $X\to\infty$. For this reason the
+argument does not give an explicit error term in \cref{thm:main}, or a
+second-order term in \eqref{eq:cubic}. \Cref{app:classical} records what the
+classical uniform estimate gives when $M$ is a fixed power of $N$ larger than
+$N$.
+
+\subsection{Plan of the paper}
+\Cref{sec:polynomial} reduces \cref{cor:cubic} to \cref{thm:main}.
+\Cref{sec:kloosterman,sec:gcd,sec:bilinear} prove the correlation and bilinear
+estimates for Kloosterman sums. \Cref{sec:voronoi,sec:factorable} convert them,
+via the Voronoi summation formula, into bounds for smoothed versions of
+$\Delta$. \Cref{sec:good} shows that almost every modulus factors in the shape
+these bounds need. \Cref{sec:proofs} removes the smoothing and proves
+\cref{thm:main,cor:cubic}. \Cref{app:verification} describes the numerical
+checks that accompany the paper.
+
+\subsection{Notation}\label{sec:notation}
+All logarithms are natural. The letter $p$ always denotes a prime. Unless a
+range or a residue ring is given, sums run over positive integers.
+\begin{itemize}[leftmargin=2em]
+\item $\gcd(a,b)$, or $(a,b)$, is the greatest common divisor, and the same
+  notation is used for several integers; $[a,b]$ is the least common multiple.
+  A class $a$ modulo $q$ is \emph{primitive} if $\gcd(a,q)=1$.
+\item $\tau(k)$, $\varphi(q)$ and $\rad(n)$ are as above. $\mu$ is the M\"obius
+  function: $\mu(k)=0$ if $k$ is divisible by the square of a prime, and
+  $\mu(k)=(-1)^r$ if $k$ is a product of $r$ distinct primes. $\omega(q)$ is the
+  number of distinct primes dividing $q$, and $v_p(n)$ is the exponent of $p$ in
+  $n$. We write $p^k\parallel q$ if $p^k\mid q$ but $p^{k+1}\nmid q$.
+\item An integer is \emph{squarefree} if no square of a prime divides it,
+  \emph{cube-free} if no cube of a prime divides it, and \emph{powerful} if
+  $p\mid n$ implies $p^2\mid n$.
+\item For an integer $q\ge1$ and real $z$, $e_q(z)=\exp(2\pi i z/q)$. For $x$
+  coprime to $q$, $\ol x$ denotes an inverse of $x$ modulo $q$; the modulus is
+  always clear from the context. $\F_p=\Z/p\Z$.
+\item $f\ll g$ and $f=O(g)$ both mean $\abs f\le Cg$ for some constant $C$. A
+  subscript, as in $\ll_\eps$, lists the quantities $C$ may depend on.
+  $f\asymp g$ means $f\ll g\ll f$; $f\sim g$ means $f/g\to1$; $f=o(g)$ means
+  $f/g\to0$.
+\item A \emph{dyadic} range is an interval $(Y,2Y]$. A sum over dyadic $Y$
+  runs over $Y=Y_0,2Y_0,4Y_0,\dots$ for a stated starting value $Y_0$.
+\item $\eps$ denotes a positive number that may be taken as small as we like;
+  the implied constant may then depend on it. We use freely the divisor bound
+  $\tau(q)\ll_\eps q^\eps$, and its consequences $2^{\omega(q)}\le\tau(q)$ and
+  $\tau(ab)\le\tau(a)\tau(b)$.
+\end{itemize}
